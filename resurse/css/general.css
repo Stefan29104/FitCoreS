@@ -24,7 +24,6 @@ body {
 header,
 #grid-pagina > section,
 footer {
-
     margin-bottom: 1.5rem;
     padding: 1.5rem;
     background-color: var(--fundal-zone);
@@ -188,5 +187,62 @@ figcaption {
 
     * {
         animation: none !important;
+    }
+}
+
+.container-iframe {
+    display: flex;
+    align-items: stretch;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+.taburi-iframe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 0 1 13rem;
+}
+
+.taburi-iframe a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    padding: 0.7rem;
+    color: var(--culoare-text);
+    background-color: var(--fundal-principal);
+    border: 2px solid var(--culoare-accent);
+    border-radius: 0.5rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.taburi-iframe a:hover {
+    color: var(--fundal-principal);
+    background-color: var(--culoare-accent);
+}
+
+.container-iframe iframe {
+    flex: 1 1 35rem;
+    min-width: 0;
+    border: 2px solid var(--culoare-accent);
+    border-radius: 0.5rem;
+}
+
+@media screen and (max-width: 700px) {
+    .container-iframe {
+        flex-direction: column;
+    }
+
+    .taburi-iframe {
+        flex-direction: column;
+    }
+
+    .container-iframe iframe {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 9;
     }
 }
