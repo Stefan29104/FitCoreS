@@ -7,7 +7,6 @@ html {
     font-size: 16px;
 }
 
-
 body {
     --fundal-principal: #0B132B;
     --fundal-zone: #1C2541;
@@ -19,7 +18,6 @@ body {
     --culoare-hover-rand: #28527a;
     --culoare-hover-celula: #5bc0be;
 
-
     margin: 0;
     padding: 1.5rem;
     background-color: var(--fundal-principal);
@@ -29,6 +27,7 @@ body {
 
 header,
 #grid-pagina > section,
+#contact,
 footer {
     margin-bottom: 1.5rem;
     padding: 1.5rem;
@@ -67,10 +66,10 @@ iframe,
 video {
     display: block;
     max-width: 100%;
-    height: auto;
 }
 
 img {
+    height: auto;
     border-radius: 0.6rem;
 }
 
@@ -83,25 +82,7 @@ figcaption {
     font-style: italic;
 }
 
-@media screen and (max-width: 700px) {
-    body {
-        padding: 0.7rem;
-    }
-
-    header,
-    #grid-pagina > section,
-    footer {
-    padding: 1rem;
-}
-
-
-    h1 {
-        font-size: 2rem;
-    }
-}
-
 /* Layoutul principal pentru cerința layout-responsive */
-
 #grid-pagina {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
@@ -114,37 +95,14 @@ figcaption {
     width: 100%;
 }
 
-#zona1 {
-    grid-area: zona1;
-}
-
-#zona2 {
-    grid-area: zona2;
-}
-
-#zona3 {
-    grid-area: zona3;
-}
-
-#zona4 {
-    grid-area: zona4;
-}
-
-#zona5 {
-    grid-area: zona5;
-}
-
-#zona6 {
-    grid-area: zona6;
-}
-
-#zona7 {
-    grid-area: zona7;
-}
-
-#zona8 {
-    grid-area: zona8;
-}
+#zona1 { grid-area: zona1; }
+#zona2 { grid-area: zona2; }
+#zona3 { grid-area: zona3; }
+#zona4 { grid-area: zona4; }
+#zona5 { grid-area: zona5; }
+#zona6 { grid-area: zona6; }
+#zona7 { grid-area: zona7; }
+#zona8 { grid-area: zona8; }
 
 #grid-pagina > section {
     min-width: 0;
@@ -154,7 +112,6 @@ figcaption {
 #grid-pagina img,
 #grid-pagina iframe {
     max-width: 100%;
-    height: auto;
 }
 
 /* Ecran mediu: două coloane */
@@ -184,6 +141,17 @@ figcaption {
         transition: font-size 0.4s ease;
     }
 
+    body {
+        padding: 0.7rem;
+    }
+
+    header,
+    #grid-pagina > section,
+    #contact,
+    footer {
+        padding: 1rem;
+    }
+
     #grid-pagina {
         display: block;
     }
@@ -192,11 +160,16 @@ figcaption {
         margin-bottom: 1rem;
     }
 
+    h1 {
+        font-size: 2rem;
+    }
+
     * {
         animation: none !important;
     }
 }
 
+/* Videoclipuri și linkuri către videoclipuri */
 .container-iframe {
     display: flex;
     align-items: stretch;
@@ -234,31 +207,18 @@ figcaption {
 .container-iframe iframe {
     flex: 1 1 35rem;
     min-width: 0;
+    width: 100%;
+    aspect-ratio: 16 / 9;
     border: 2px solid var(--culoare-accent);
     border-radius: 0.5rem;
 }
 
-@media screen and (max-width: 700px) {
-    .container-iframe {
-        flex-direction: column;
-    }
-
-    .taburi-iframe {
-        flex-direction: column;
-    }
-
-    .container-iframe iframe {
-        width: 100%;
-        height: auto;
-        aspect-ratio: 16 / 9;
-    }
-}
-
+/* Tabel: permite derularea orizontală când nu încape */
 .container-tabel {
     max-width: 100%;
     border: 2px solid var(--culoare-border);
     border-radius: 0.8rem;
-    overflow: hidden;
+    overflow-x: auto;
 }
 
 .container-tabel table {
@@ -303,33 +263,24 @@ figcaption {
     color: var(--fundal-principal);
 }
 
-@media screen and (max-width: 1000px) {
-    .container-tabel {
-        overflow-x: auto;
-    }
-}
-
+/* Butonul pentru revenirea la început */
 #link-top {
     position: fixed;
     right: 1.5rem;
     bottom: 1.5rem;
     z-index: 10;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     width: 3.2rem;
     height: 3.2rem;
     border: 2px solid var(--culoare-accent);
     border-radius: 0.7rem;
     box-shadow: 0 0.25rem 0.7rem var(--fundal-principal);
-
     color: var(--culoare-text);
     background-color: var(--culoare-border);
     opacity: 0.65;
     text-decoration: none;
-
     transition:
         background-color 0.5s ease,
         opacity 0.5s ease,
@@ -349,6 +300,14 @@ figcaption {
 }
 
 @media screen and (max-width: 700px) {
+    .container-iframe {
+        flex-direction: column;
+    }
+
+    .taburi-iframe {
+        flex-direction: column;
+    }
+
     #link-top {
         right: 0.8rem;
         bottom: 0.8rem;
