@@ -13,6 +13,11 @@ body {
     --culoare-border: #3A506B;
     --culoare-accent: #5BC0BE;
     --culoare-text: #F1F5F9;
+    --culoare-coloana-impara: #172554;
+    --culoare-coloana-para: #1e3a5f;
+    --culoare-hover-rand: #28527a;
+    --culoare-hover-celula: #5bc0be;
+
 
     margin: 0;
     padding: 1.5rem;
@@ -244,5 +249,60 @@ figcaption {
         width: 100%;
         height: auto;
         aspect-ratio: 16 / 9;
+    }
+}
+
+.container-tabel {
+    max-width: 100%;
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+    overflow: hidden;
+}
+
+.container-tabel table {
+    width: 100%;
+    min-width: 38rem;
+    border-collapse: collapse;
+    color: var(--culoare-text);
+}
+
+.container-tabel caption {
+    caption-side: bottom;
+    padding: 0.7rem;
+    color: var(--culoare-text);
+    background-color: var(--fundal-principal);
+}
+
+.container-tabel th,
+.container-tabel td {
+    padding: 0.7rem;
+    border: 1px solid var(--culoare-border);
+    text-align: left;
+}
+
+.container-tabel .coloana-impara {
+    background-color: var(--culoare-coloana-impara);
+}
+
+.container-tabel .coloana-para {
+    background-color: var(--culoare-coloana-para);
+}
+
+.container-tabel tbody tr {
+    transition: background-color 0.4s ease;
+}
+
+.container-tabel tbody tr:hover td {
+    background-color: var(--culoare-hover-rand);
+}
+
+.container-tabel tbody tr:hover td:hover {
+    background-color: var(--culoare-hover-celula);
+    color: var(--fundal-principal);
+}
+
+@media screen and (max-width: 1000px) {
+    .container-tabel {
+        overflow-x: auto;
     }
 }
