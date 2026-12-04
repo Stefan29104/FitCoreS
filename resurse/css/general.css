@@ -1,25 +1,36 @@
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-family: "Montserrat", Arial, sans-serif;
+    font-size: 16px;
+}
+
 body {
-    --culoare-fundal: #0b132b;
-    --culoare-zona: #1c2541;
-    --culoare-accent: #5bc0be;
-    --culoare-text: #f1f5f9;
-    --culoare-border: #3a506b;
+    --fundal-principal: #0B132B;
+    --fundal-zone: #1C2541;
+    --culoare-border: #3A506B;
+    --culoare-accent: #5BC0BE;
+    --culoare-text: #F1F5F9;
 
     margin: 0;
-    padding: 1rem;
-    background-color: var(--culoare-fundal);
+    padding: 1.5rem;
+    background-color: var(--fundal-principal);
     color: var(--culoare-text);
-    font-family: Arial, sans-serif;
+    line-height: 1.6;
 }
 
 header,
-main section,
+#grid-pagina > section,
 footer {
-    background-color: var(--culoare-zona);
+
+    margin-bottom: 1.5rem;
+    padding: 1.5rem;
+    background-color: var(--fundal-zone);
     border: 2px solid var(--culoare-border);
     border-radius: 0.8rem;
-    padding: 1rem;
-    margin-bottom: 1rem;
+    box-shadow: 0 0.4rem 1rem var(--fundal-principal);
 }
 
 h1,
@@ -28,10 +39,154 @@ h3 {
     color: var(--culoare-accent);
 }
 
+h1 {
+    font-size: 2.5rem;
+}
+
+h2 {
+    border-bottom: 2px solid var(--culoare-accent);
+    padding-bottom: 0.4rem;
+}
+
 a {
     color: var(--culoare-accent);
+    transition: color 0.3s ease;
 }
 
 a:hover {
     color: var(--culoare-text);
+}
+
+img,
+iframe,
+video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+img {
+    border-radius: 0.6rem;
+}
+
+figure {
+    margin: 1.5rem 0;
+}
+
+figcaption {
+    color: var(--culoare-accent);
+    font-style: italic;
+}
+
+@media screen and (max-width: 700px) {
+    body {
+        padding: 0.7rem;
+    }
+
+    header,
+    main > section,
+    footer {
+        padding: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+}
+
+/* Layoutul principal pentru cerința layout-responsive */
+
+#grid-pagina {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas:
+        "zona1 zona1 zona1"
+        "zona3 zona2 zona4"
+        "zona5 zona6 zona7"
+        "zona8 zona8 zona8";
+    gap: 1.2rem;
+    width: 100%;
+}
+
+#zona1 {
+    grid-area: zona1;
+}
+
+#zona2 {
+    grid-area: zona2;
+}
+
+#zona3 {
+    grid-area: zona3;
+}
+
+#zona4 {
+    grid-area: zona4;
+}
+
+#zona5 {
+    grid-area: zona5;
+}
+
+#zona6 {
+    grid-area: zona6;
+}
+
+#zona7 {
+    grid-area: zona7;
+}
+
+#zona8 {
+    grid-area: zona8;
+}
+
+#grid-pagina > section {
+    min-width: 0;
+    margin: 0;
+}
+
+#grid-pagina img,
+#grid-pagina iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ecran mediu: două coloane */
+@media screen and (min-width: 701px) and (max-width: 1000px) {
+    html {
+        font-size: 15px;
+        transition: font-size 0.4s ease;
+    }
+
+    #grid-pagina {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "zona1 zona1"
+            "zona2 zona2"
+            "zona3 zona4"
+            "zona5 zona6"
+            "zona7 zona7"
+            "zona8 zona8";
+        gap: 0.8rem;
+    }
+}
+
+/* Ecran mic: o singură coloană */
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 14px;
+        transition: font-size 0.4s ease;
+    }
+
+    #grid-pagina {
+        display: block;
+    }
+
+    #grid-pagina > section {
+        margin-bottom: 1rem;
+    }
+
+    * {
+        animation: none !important;
+    }
 }
