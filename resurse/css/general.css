@@ -1,0 +1,37 @@
+body {
+    --culoare-fundal: #0b132b;
+    --culoare-zona: #1c2541;
+    --culoare-accent: #5bc0be;
+    --culoare-text: #f1f5f9;
+    --culoare-border: #3a506b;
+
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    font-family: Arial, sans-serif;
+}
+
+header,
+main section,
+footer {
+    background-color: var(--culoare-zona);
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--culoare-accent);
+}
+
+a {
+    color: var(--culoare-accent);
+}
+
+a:hover {
+    color: var(--culoare-text);
+}
