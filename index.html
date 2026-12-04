@@ -14,7 +14,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./resurse/ico/apple-touch-icon.png">
     <link rel="manifest" href="./resurse/ico/site.webmanifest">
 
-        <link rel="stylesheet" href="./resurse/css/general.css">
+    <link rel="stylesheet" href="./resurse/css/general.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
 
     <title>FitCore - Magazin online pentru fitness</title>
 </head>
@@ -22,7 +27,11 @@
 <body id="inceput">
 
 <header>
-    <h1>FitCore</h1>
+    <h1>
+        <span class="fas fa-dumbbell" aria-hidden="true"></span>
+        FitCore
+    </h1>
+
     <p>Construiește-ți forța. Menține-ți echilibrul.</p>
 
     <nav aria-label="Meniul principal">
@@ -30,22 +39,20 @@
             <li>
                 <a href="#inceput">Acasă</a>
                 <ul>
-                    <li><a href="#prezentare">Prezentare</a></li>
-                    <li><a href="#promotii">Promoții</a></li>
-                    <li><a href="#evenimente">Evenimente</a></li>
-                    <li><a href="#intrebari">Întrebări frecvente</a></li>
+                    <li><a href="#zona1">Prezentare</a></li>
+                    <li><a href="#zona2">Oferte</a></li>
+                    <li><a href="#zona3">Evenimente</a></li>
+                    <li><a href="#zona8">Întrebări frecvente</a></li>
                 </ul>
             </li>
-
             <li>
-                <a href="#produse">Produse</a>
+                <a href="#zona8">Produse</a>
                 <ul>
                     <li><a href="#echipamente">Echipamente fitness</a></li>
                     <li><a href="#suplimente">Suplimente sportive</a></li>
                     <li><a href="#accesorii">Accesorii pentru sală</a></li>
                 </ul>
             </li>
-
             <li><a href="#ghiduri">Ghiduri fitness</a></li>
             <li><a href="#despre">Despre noi</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -54,384 +61,248 @@
 </header>
 
 <main>
-    <section id="prezentare">
-        <hgroup>
-            <h2>FitCore - fitness pentru un stil de viață activ</h2>
-            <p>Produse pentru sală, antrenamente acasă și obiective sportive.</p>
-        </hgroup>
+    <div id="grid-pagina">
 
-        <p>
-            La FitCore găsești produse pentru fitness, echipamente fitness,
-            suplimente sportive și accesorii pentru sală. Magazinul nostru se
-            adresează atât începătorilor, cât și persoanelor care se antrenează
-            constant.
-        </p>
-
-        <p>
-            Descoperă oferta noastră de
-            <b>echipamente fitness</b>,
-            <b>suplimente sportive</b> și
-            <b>accesorii pentru sală</b>.
-        </p>
-
-        <section id="misiune">
-            <h3>Misiunea FitCore</h3>
+        <section id="zona1">
+            <hgroup>
+                <h2>FitCore – fitness pentru un stil de viață activ</h2>
+                <p>Produse pentru sală, antrenamente acasă și obiective sportive.</p>
+            </hgroup>
 
             <p>
-                Ne dorim să facem fitnessul mai accesibil prin produse clare,
-                informații utile și o experiență simplă de cumpărare.
+                La FitCore găsești <b>echipamente fitness</b>,
+                <b>suplimente sportive</b> și <b>accesorii pentru sală</b>.
             </p>
 
-            <dl>
-                <dt>Fitness</dt>
-                <dd>Activitate fizică organizată pentru îmbunătățirea condiției fizice.</dd>
-
-                <dt>Nutriție sportivă</dt>
-                <dd>Alimentație și suplimente adaptate obiectivelor de antrenament.</dd>
-            </dl>
-        </section>
-    </section>
-
-    <section id="produse">
-        <h2>Categorii de produse FitCore</h2>
-
-        <section id="echipamente">
-            <h3>Echipamente fitness</h3>
-            <p>
-                Ganterele, kettlebell-urile, benzile elastice și saltelele sunt
-                utile pentru antrenamente la sală sau acasă.
-            </p>
+            <figure>
+                <picture>
+                    <source media="(max-width: 600px)"
+                            srcset="resurse/imagini/fitcore-mic.jpg">
+                    <source media="(max-width: 1000px)"
+                            srcset="resurse/imagini/fitcore-mediu.jpg">
+                    <img src="resurse/imagini/fitcore-mare.jpg"
+                         alt="Persoană care se antrenează într-o sală de fitness"
+                         title="Antrenament FitCore">
+                </picture>
+                <figcaption>Antrenament pentru un stil de viață activ.</figcaption>
+            </figure>
         </section>
 
-        <section id="suplimente">
-            <h3>Suplimente sportive</h3>
+        <section id="zona2">
+            <h2>Oferte și disponibilitate</h2>
+
+            <table>
+                <caption>Produse recomandate FitCore</caption>
+                <thead>
+                    <tr>
+                        <th>Categorie</th>
+                        <th>Produs</th>
+                        <th>Preț</th>
+                        <th>Disponibilitate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td rowspan="2">Echipamente</td>
+                        <td>Set gantere</td>
+                        <td>149 lei</td>
+                        <td>În stoc</td>
+                    </tr>
+                    <tr>
+                        <td>Bandă elastică</td>
+                        <td>39 lei</td>
+                        <td>În stoc</td>
+                    </tr>
+                    <tr>
+                        <td>Suplimente</td>
+                        <td>Proteină whey</td>
+                        <td>189 lei</td>
+                        <td>Stoc limitat</td>
+                    </tr>
+                    <tr>
+                        <td>Accesorii</td>
+                        <td>Sticlă sport</td>
+                        <td>45 lei</td>
+                        <td>În stoc</td>
+                    </tr>
+                    <tr>
+                        <td>Îmbrăcăminte</td>
+                        <td>Tricou sport</td>
+                        <td>89 lei</td>
+                        <td>În stoc</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4">Prețurile includ TVA.</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </section>
+
+        <section id="zona3">
+            <h2>Calendar FitCore</h2>
+            <p>Evenimente și activități pentru comunitatea FitCore.</p>
+            <ul>
+                <li><time datetime="2026-12-12T10:00">12 decembrie 2026, ora 10:00</time> – <b>Ziua porților deschise</b></li>
+                <li><time datetime="2026-12-19T12:00">19 decembrie 2026, ora 12:00</time> – <b>Workshop de nutriție</b></li>
+            </ul>
+        </section>
+
+        <section id="zona4">
+            <h2>Anunțuri</h2>
+            <p><strong>Important:</strong> transport gratuit pentru comenzile de peste 250 de lei.</p>
+            <p>Am adăugat produse noi pentru antrenamentele de acasă.</p>
+        </section>
+        <section id="zona5">
+            <h2>Utilizatori online</h2>
+            <p>Comunitatea FitCore este activă.</p>
+            <ul>
+                <li>Alex – începător</li>
+                <li>Maria – sportivă amatoare</li>
+                <li>Andrei – antrenor</li>
+            </ul>
+        </section>
+
+        <section id="zona6">
+            <h2>Date și statistici</h2>
             <p>
-                În această categorie se găsesc proteine, creatină, vitamine și
-                batoane proteice pentru nutriție sportivă.
+                Produse preferate:
+                <span class="fas fa-heart-pulse fa-beat" aria-hidden="true"></span>
+            </p>
+            <p>
+                Interes pentru proteine:
+                <meter min="0" max="100" low="30" high="80"
+                       optimum="90" value="92">92%</meter>
+            </p>
+            <p>
+                Interes pentru gantere:
+                <meter min="0" max="100" low="30" high="80"
+                       optimum="90" value="20">20%</meter>
             </p>
         </section>
 
-        <section id="accesorii">
-            <h3>Accesorii pentru sală</h3>
-            <p>
-                Oferim sticle de apă, mănuși, genți, centuri și prosoape pentru
-                un antrenament mai confortabil.
-            </p>
-        </section>
-    </section>
-    <section id="evenimente">
-        <h2>Evenimente FitCore</h2>
-
-        <ul>
-            <li>
-                <time datetime="2026-12-12T10:00">
-                    12 decembrie 2026, ora 10:00
-                </time>
-                 <b>Ziua porților deschise</b>: prezentare de echipamente fitness.
-            </li>
-
-            <li>
-                <time datetime="2026-12-19T12:00">
-                    19 decembrie 2026, ora 12:00
-                </time>
-                <b>Workshop de nutriție sportivă</b>: recomandări pentru începători.
-            </li>
-
-            <li>
-                <time datetime="2027-01-09T09:00">
-                    9 ianuarie 2027, ora 09:00
-                </time>
-                 <b>Antrenament demonstrativ</b>: exerciții pentru sala de sport.
-            </li>
-        </ul>
-    </section>
-
-    <figure id="imagine-fitcore">
-        <picture>
-            <source media="(max-width: 600px)"
-                    srcset="resurse/imagini/fitcore-mic.jpg">
-            <source media="(max-width: 1000px)"
-                    srcset="resurse/imagini/fitcore-mediu.jpg">
-            <img src="resurse/imagini/fitcore-mare.jpg"
-                 alt="Persoană care se antrenează într-o sală de fitness"
-                 title="Antrenament FitCore">
-        </picture>
-
-        <figcaption>
-            Antrenament și echipamente pentru un stil de viață activ.
-        </figcaption>
-    </figure>
-
-    <section id="promotii">
-        <h2>Promoții FitCore</h2>
-
-        <article>
-            <h3>Pachetul pentru începători</h3>
-
-            <p>
-                Pachetul conține o pereche de gantere, o bandă elastică și o
-                sticlă reutilizabilă. Oferta este potrivită pentru primele
-                antrenamente.
-            </p>
-
-            <p>
-                Preț promoțional:
-                <s>249 lei</s>
-                <ins>199 lei</ins>
-            </p>
-        </article>
-
-        <article>
-            <h3>Suplimente pentru antrenament</h3>
-
-            <p>
-                La cumpărarea unei cutii de proteine și a unui produs cu
-                <i lang="en">pre-workout</i>, clientul primește un baton proteic.
-            </p>
-        </article>
-
-        <article>
-            <h3>Transport gratuit</h3>
-
-            <p>
-                <strong>Important:</strong> transportul este gratuit pentru
-                comenzile care depășesc valoarea de 250 de lei.
-            </p>
-        </article>
-    </section>
-
-    <section id="ghiduri">
-        <h2>Ghiduri fitness</h2>
-
-        <p>
-            Ghidurile FitCore oferă informații despre antrenament, nutriție
-            sportivă și recuperare. Recomandările sunt generale și nu
-            înlocuiesc sfatul unui medic sau al unui antrenor calificat.
-        </p>
-
-        <section id="antrenament">
-            <h3>Antrenamente pentru începători</h3>
-
-            <p>
-                Un antrenament echilibrat poate începe cu exerciții simple,
-                precum genuflexiuni, flotări și exerciții cu gantere.
-            </p>
-
-            <blockquote>
-                „Progresul apare atunci când consecvența devine mai importantă
-                decât motivația de moment.”
-            </blockquote>
+        <section id="zona7">
+            <h2>Date despre site</h2>
+            <p>FitCore funcționează online și oferă livrare prin curier.</p>
+            <p>Catalogul conține produse pentru sală și antrenamente acasă.</p>
         </section>
 
-        <section id="nutritie">
-            <h3>Nutriție sportivă</h3>
+        <section id="zona8">
+            <h2>Conținut FitCore</h2>
 
-            <p>
-                <dfn>Proteina</dfn> este un nutrient important pentru dezvoltarea
-                și refacerea țesutului muscular după antrenament.
-            </p>
+            <section id="ghiduri">
+                <h3>Ghiduri fitness</h3>
+                <p>
+                    Ghidurile FitCore conțin informații despre antrenament,
+                    nutriție sportivă și recuperare.
+                </p>
 
-            <p>
-                Pentru informații generale despre activitatea fizică, poți
-                consulta și resursele publicate de
-                <a href="https://www.who.int/health-topics/physical-activity"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Organizația Mondială a Sănătății
-                </a>.
-            </p>
+                <blockquote>
+                    „Progresul apare atunci când consecvența devine mai
+                    importantă decât motivația de moment.”
+                </blockquote>
+
+                <p>
+                    <dfn>Proteina</dfn> este un nutrient important pentru
+                    dezvoltarea și refacerea țesutului muscular.
+                </p>
+            </section>
+
+            <section id="produse">
+                <h3>Produse FitCore</h3>
+
+                <section id="echipamente">
+                    <h4>Echipamente fitness</h4>
+                    <p>Ganterele, benzile elastice și saltelele sunt utile pentru antrenamente.</p>
+                </section>
+
+                <section id="suplimente">
+                    <h4>Suplimente sportive</h4>
+                    <p>Oferim proteine, creatină, vitamine și batoane proteice.</p>
+                </section>
+
+                <section id="accesorii">
+                    <h4>Accesorii pentru sală</h4>
+                    <p>În această categorie găsești sticle, mănuși, genți și prosoape.</p>
+                </section>
+            </section>
+
+            <section id="intrebari">
+                <h3>Întrebări frecvente</h3>
+
+                <details>
+                    <summary>Pot cumpăra produse pentru acasă?</summary>
+                    <p>Da, FitCore oferă produse pentru antrenamente acasă.</p>
+                </details>
+
+                <details>
+                    <summary>Oferiți livrare prin curier?</summary>
+                    <p>Da, produsele pot fi livrate la adresa indicată.</p>
+                </details>
+            </section>
+
+            <section id="video">
+                <h3>Videoclipuri despre fitness</h3>
+
+                <div>
+    <a href="https://www.youtube.com/embed/ml6cT4AZdqI"
+       target="fitcore-video">
+        Antrenament cardio
+    </a>
+
+    <a href="https://www.youtube.com/embed/x6wiDew4sYU?si=BKQ_g3PDm3ior-Xw"
+       target="fitcore-video">
+        Antrenament pentru seniori
+    </a>
+
+    <a href="https://www.youtube.com/embed/9itMB51FDN0?si=fvPctlHEPF_Viu7l"
+       target="fitcore-video">
+        Exerciții pentru umeri
+    </a>
+</div>
+
+
+                <iframe name="fitcore-video"
+                        width="560"
+                        height="315"
+                        src="https://www.youtube.com/embed/ml6cT4AZdqI"
+                        title="Videoclipuri despre fitness"
+                        allowfullscreen></iframe>
+            </section>
         </section>
-    </section>
-
-    <section id="despre">
-        <h2>Despre FitCore</h2>
-
-        <p>
-            FitCore este un proiect de magazin online creat pentru persoanele
-            care doresc să își îmbunătățească stilul de viață prin sport și
-            alimentație echilibrată.
-        </p>
-
-        <p>
-            Numele FitCore combină ideea de fitness cu cea de forță interioară,
-            sugerând o dezvoltare atât fizică, cât și personală.
-        </p>
-    </section>
-
-    <section id="oferte">
-        <h2>Oferte și disponibilitate</h2>
-
-        <table>
-            <caption>Produse recomandate și disponibilitatea lor</caption>
-
-            <thead>
-                <tr>
-                    <th>Categorie</th>
-                    <th>Produs</th>
-                    <th>Preț</th>
-                    <th>Disponibilitate</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr>
-                    <td rowspan="2">Echipamente</td>
-                    <td>Set gantere</td>
-                    <td>149 lei</td>
-                    <td>În stoc</td>
-                </tr>
-
-                <tr>
-                    <td>Bandă elastică</td>
-                    <td>39 lei</td>
-                    <td>În stoc</td>
-                </tr>
-
-                <tr>
-                    <td>Suplimente</td>
-                    <td>Proteină whey</td>
-                    <td>189 lei</td>
-                    <td>Stoc limitat</td>
-                </tr>
-
-                <tr>
-                    <td>Accesorii</td>
-                    <td>Sticlă sport</td>
-                    <td>45 lei</td>
-                    <td>În stoc</td>
-                </tr>
-
-                <tr>
-                    <td>Îmbrăcăminte</td>
-                    <td>Tricou sport FitCore</td>
-                    <td>89 lei</td>
-                    <td>În stoc</td>
-                </tr>
-            </tbody>
-
-            <tfoot>
-                <tr>
-                    <td colspan="4">
-                        Prețurile includ TVA și pot fi modificate.
-                    </td>
-                </tr>
-            </tfoot>
-        </table>
-    </section>
-
-    <section id="popularitate">
-        <h2>Popularitatea produselor</h2>
-
-        <p>
-            Setul de gantere are un nivel de interes de
-            <meter min="0" max="100" low="30" high="80" optimum="90" value="20">
-                20%
-            </meter>
-        </p>
-
-        <p>
-            Proteina whey are un nivel de interes de
-            <meter min="0" max="100" low="30" high="80" optimum="90" value="92">
-                92%
-            </meter>
-        </p>
-    </section>
-    <section id="intrebari">
-        <h2>Întrebări frecvente</h2>
-
-        <details>
-            <summary>Pot cumpăra produse pentru antrenamente acasă?</summary>
-            <p>
-                Da. FitCore oferă benzi elastice, gantere, saltele și alte
-                accesorii.
-            </p>
-        </details>
-
-        <details>
-            <summary>Proteinele înlocuiesc o alimentație echilibrată?</summary>
-            <p>
-                Nu. Suplimentele nu înlocuiesc alimentația și trebuie folosite
-                responsabil.
-            </p>
-        </details>
-
-        <details>
-            <summary>Oferiți livrare la domiciliu?</summary>
-            <p>
-                Da, produsele pot fi livrate prin curier la adresa indicată.
-            </p>
-        </details>
-    </section>
-
-    <section id="video">
-        <h2>Videoclipuri despre fitness</h2>
-
-        <div>
-            <a href="https://www.youtube.com/embed/ml6cT4AZdqI"
-               target="fitcore-video">
-                Antrenament cardio
-            </a>
-
-            <a href="https://www.youtube.com/embed/x6wiDew4sYU?si=BKQ_g3PDm3ior-Xw" title="YouTube video player"
-               target="fitcore-video">
-                Antrenament pentru seniori
-            </a>
-
-            <a href="https://www.youtube.com/embed/9itMB51FDN0?si=fvPctlHEPF_Viu7l"
-               target="fitcore-video">
-                Exerciții pentru umeri
-            </a>
-        </div>
-
-        <iframe
-            name="fitcore-video"
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/ml6cT4AZdqI"
-            title="Videoclipuri despre fitness"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
-    </section>
-
-    <section id="contact">
-        <h2>Contact FitCore</h2>
-
-        <p>
-            Pentru întrebări despre produse, livrare sau antrenamente, ne poți
-            contacta folosind datele de mai jos.
-        </p>
-
-        <p>
-            Poți consulta și această resursă despre elementul HTML
-            <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attributes"
-               target="_blank"
-               rel="noopener noreferrer">
-                https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter<wbr>#attributes
-            </a>.
-        </p>
-
-        <p>
-            Descarcă imaginea de prezentare:
-            <a href="resurse/imagini/fitcore-mare.jpg"
-               download="imagine-fitcore.jpg">
-                Descarcă imaginea FitCore
-            </a>
-        </p>
-
-        <p>
-            Pentru a vedea imaginea la dimensiune mare, apasă pe fotografia
-            de mai jos:
-        </p>
-
-        <a href="resurse/imagini/fitcore-mare.jpg">
-            <img src="resurse/imagini/fitcore-mic.jpg"
-                 alt="Persoană care se antrenează la sală"
-                 title="Deschide imaginea la dimensiune mare">
-        </a>
-    </section>
+    </div>
 </main>
+<section id="contact">
+    <h2>Contact FitCore</h2>
+
+    <p>
+        Pentru întrebări despre produse, livrare sau antrenamente, ne poți
+        contacta folosind datele de mai jos.
+    </p>
+
+    <p>
+        Poți consulta documentația elementului
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attributes"
+           target="_blank"
+           rel="noopener noreferrer">
+            https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter<wbr>#attributes
+        </a>.
+    </p>
+
+    <p>
+        <a href="resurse/imagini/fitcore-mare.jpg"
+           download="imagine-fitcore.jpg">
+            Descarcă imaginea FitCore
+        </a>
+    </p>
+
+    <a href="resurse/imagini/fitcore-mare.jpg">
+        <img src="resurse/imagini/fitcore-mic.jpg"
+             alt="Persoană care se antrenează la sală"
+             title="Deschide imaginea FitCore la dimensiune mare">
+    </a>
+</section>
 
 <footer id="subsol">
     <a href="#inceput">Înapoi la începutul paginii</a>
