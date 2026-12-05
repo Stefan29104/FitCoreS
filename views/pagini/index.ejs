@@ -209,39 +209,33 @@
                 </details>
             </section>
 
-            <section id="video">
-    <h3>Videoclipuri despre fitness</h3>
+          <section id="video">
+    <h3>Videoclip FitCore cu subtitrări</h3>
 
-    <div class="container-iframe">
-        <div class="taburi-iframe">
-            <a href="https://www.youtube.com/embed/zibJBrpA8pw?si=xdvsPRCwO-6BOuiq"
-               target="fitcore-video">
-                Antrenament cardio
-            </a>
+    <video class="video-fitcore"
+       controls
+       preload="metadata"
+       poster="/resurse/imagini/poster-mare.jpg">
 
-            <a href="https://www.youtube.com/embed/x6wiDew4sYU?si=BwLgLnN5MsN12Eo-"
-               target="fitcore-video">
-                Antrenament pentru seniori
-            </a>
 
-            <a href="https://www.youtube.com/embed/9itMB51FDN0?si=fvPctlHEPF_Viu7l"
-               target="fitcore-video">
-                Exerciții pentru umeri
-            </a>
-        </div>
+        <source src="/resurse/video/fitcore.mp4" type="video/mp4">
+        <source src="/resurse/video/fitcore.webm" type="video/webm">
 
-        <iframe
-            name="fitcore-video"
-            width="560"
-            height="315"
-            src="https://www.youtube.com/embed/ml6cT4AZdqI"
-            title="Videoclipuri despre fitness"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerpolicy="strict-origin-when-cross-origin"
-            allowfullscreen>
-        </iframe>
-    </div>
+        <track src="/resurse/video/subtitrari/fitness-ro.vtt"
+               kind="subtitles"
+               srclang="ro"
+               label="Română"
+               default>
+
+        <track src="/resurse/video/subtitrari/fitness-en.vtt"
+               kind="subtitles"
+               srclang="en"
+               label="English">
+
+        Browserul tău nu suportă redarea videoclipului.
+    </video>
 </section>
+
 
         </section>
     </div>
