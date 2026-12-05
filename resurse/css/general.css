@@ -355,3 +355,133 @@ header {
         text-align: center;
     }
 }
+
+#banner-scolar {
+    text-align: center;
+    margin: 1rem auto;
+}
+
+#watermark {
+    display: none;
+}
+
+@media print {
+    @page {
+        margin: 1.5cm;
+    }
+
+    @page :left {
+        margin-left: 3cm;
+        margin-right: 1cm;
+    }
+
+    @page :right {
+        margin-left: 1cm;
+        margin-right: 3cm;
+    }
+
+    html {
+        font-size: 12pt;
+    }
+
+    body {
+        padding: 0;
+        color: #000;
+        background: #fff;
+    }
+
+    header,
+    footer,
+    #grid-pagina > section,
+    #contact {
+        background: #fff;
+        border: 0;
+        box-shadow: none;
+        color: #000;
+    }
+
+    header {
+        text-align: center;
+    }
+
+    header h1 {
+        color: #000;
+    }
+
+    nav {
+        display: block;
+        page-break-after: always;
+    }
+
+    nav .meniu,
+    nav > ul {
+        display: block;
+        padding-left: 0;
+        list-style-type: none;
+    }
+
+    nav li {
+        display: block;
+        margin: 0.3rem 0;
+    }
+
+    nav ul ul,
+    .submeniu {
+        display: none !important;
+    }
+
+    #grid-pagina {
+        display: block;
+    }
+
+    #grid-pagina > section,
+    #contact {
+        margin-bottom: 1rem;
+        padding: 0;
+    }
+
+    img,
+    iframe,
+    video,
+    figure,
+    .container-iframe,
+    #link-top {
+        display: none !important;
+    }
+
+    a,
+    a:visited,
+    a:hover {
+        color: #000;
+        text-decoration: none;
+    }
+
+    footer {
+        page-break-before: always;
+        position: relative;
+    }
+
+    #banner-scolar {
+        width: 70%;
+        margin: 0 auto;
+        padding: 1rem;
+        border: 4px inset #000;
+        color: #000;
+        background: #fff;
+    }
+
+    #watermark {
+        display: block;
+        position: fixed;
+        right: 1cm;
+        bottom: 1cm;
+        width: 4cm;
+        height: 1cm;
+        border: 3px solid #000;
+        border-radius: 0.3cm;
+        color: #000;
+        text-align: center;
+        font-weight: bold;
+        opacity: 0.4;
+    }
+}
