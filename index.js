@@ -65,9 +65,11 @@ app.get(/^\/resurse\/?$/, (req, res) => {
 
 app.get(["/", "/index", "/home"], (req, res) => {
     res.render("pagini/index", {
-        titlu: "FitCore - Magazin online pentru fitness"
+        titlu: "FitCore - Magazin online pentru fitness",
+        ip: req.ip
     });
 });
+
 
 
 app.get("/despre", (req, res) => {

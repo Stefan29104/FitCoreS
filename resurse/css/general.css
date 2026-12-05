@@ -485,3 +485,21 @@ header {
         opacity: 0.4;
     }
 }
+
+.pagina-eroare {
+    max-width: 50rem;
+    margin: 2rem auto;
+    padding: 2rem;
+    text-align: center;
+    background-color: var(--fundal-zone);
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+}
+
+.imagine-eroare {
+    display: block;
+    width: 80%;
+    max-width: 50rem;
+    height: auto;
+    margin: 1.5rem auto;
+}
