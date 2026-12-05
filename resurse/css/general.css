@@ -82,7 +82,7 @@ figcaption {
     font-style: italic;
 }
 
-/* Layoutul principal pentru cerința layout-responsive */
+/* Layoutul pentru cerința layout-responsive */
 #grid-pagina {
     display: grid;
     grid-template-columns: 1fr 2fr 1fr;
@@ -317,5 +317,41 @@ figcaption {
 
     #link-top span {
         font-size: 1.2rem;
+    }
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.brand {
+    flex: 0 1 18rem;
+}
+
+.brand h1 {
+    margin: 0;
+}
+
+.brand p {
+    margin: 0.4rem 0 0;
+}
+
+#meniu-principal {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+@media screen and (max-width: 700px) {
+    header {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .brand {
+        text-align: center;
     }
 }

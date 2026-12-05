@@ -1,0 +1,122 @@
+#meniu-principal .meniu > li > a {
+  display: block;
+  position: relative;
+  padding: 0.8rem 1rem;
+  color: #F1F5F9;
+  text-decoration: none;
+  transition: color 0.4s ease, background-color 0.4s ease;
+}
+#meniu-principal .meniu > li > a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #5BC0BE;
+  transform: scale(0);
+  transition: transform 0.4s ease;
+}
+#meniu-principal .meniu > li > a:hover {
+  color: #0B132B;
+}
+#meniu-principal .meniu > li > a:hover::before {
+  transform: scale(1);
+}
+
+#meniu-principal {
+  background-color: #1C2541;
+}
+#meniu-principal #ch-menu {
+  display: none;
+}
+#meniu-principal .meniu {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+#meniu-principal .meniu > li {
+  position: relative;
+}
+#meniu-principal .meniu > li:hover > .submeniu {
+  visibility: visible;
+  opacity: 1;
+  transform: scale(1);
+}
+#meniu-principal .submeniu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 5;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0;
+  background-color: #1C2541;
+  border: 2px solid #5BC0BE;
+  list-style: none;
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0);
+  transform-origin: top left;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+#meniu-principal .submeniu a {
+  display: block;
+  padding: 0.7rem;
+  color: #F1F5F9;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+#meniu-principal .submeniu a:hover {
+  color: #0B132B;
+  background-color: #5BC0BE;
+  text-shadow: 0 0 0.3rem #F1F5F9;
+}
+
+#hamburger {
+  display: none;
+}
+
+@media screen and (min-width: 701px) and (max-width: 1000px) {
+  #meniu-principal .text-meniu {
+    display: none;
+  }
+  #meniu-principal .meniu > li > a {
+    font-size: 1.4rem;
+  }
+}
+@media screen and (max-width: 700px) {
+  #hamburger {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 2.5rem;
+    margin: 0.7rem;
+    cursor: pointer;
+  }
+  #hamburger span {
+    height: 0.25rem;
+    background-color: #5BC0BE;
+    border-radius: 0.2rem;
+  }
+  #ch-menu:not(:checked) ~ .meniu {
+    display: none;
+  }
+  #ch-menu:checked ~ .meniu {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+  #meniu-principal .submeniu {
+    position: static;
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    border: 0;
+    clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+  }
+}
+
+/*# sourceMappingURL=meniu.css.map */

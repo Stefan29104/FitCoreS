@@ -15,10 +15,12 @@
     <link rel="manifest" href="./resurse/ico/site.webmanifest">
 
     <link rel="stylesheet" type="text/css" href="./resurse/css/general.css">
+    <link rel="stylesheet" type="text/css" href="./resurse/css/meniu.css">
+
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
+    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
 
     <title>FitCore - Magazin online</title>
@@ -27,37 +29,72 @@
 <body id="inceput">
 
 <header>
-    <h1>
-        <span class="fas fa-dumbbell" aria-hidden="true"></span>
-        FitCore
-    </h1>
+    <div class="brand">
+        <h1>
+            <span class="fas fa-dumbbell" aria-hidden="true"></span>
+            FitCore
+        </h1>
+    </div>
+    <nav id="meniu-principal" aria-label="Meniul principal">
+    <label for="ch-menu" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
 
-    <p>Construiește-ți forța. Menține-ți echilibrul.</p>
+    <input type="checkbox" id="ch-menu">
 
-    <nav aria-label="Meniul principal">
-        <ul>
-            <li>
-                <a href="#inceput">Acasă</a>
-                <ul>
-                    <li><a href="#zona1">Prezentare</a></li>
-                    <li><a href="#zona2">Oferte</a></li>
-                    <li><a href="#zona3">Evenimente</a></li>
-                    <li><a href="#intrebari">Întrebări frecvente</a></li>
-                </ul>
-            </li>
-            <li>
-                <a href="#produse">Produse</a>
-                <ul>
-                    <li><a href="#echipamente">Echipamente fitness</a></li>
-                    <li><a href="#suplimente">Suplimente sportive</a></li>
-                    <li><a href="#accesorii">Accesorii pentru sală</a></li>
-                </ul>
-            </li>
-            <li><a href="#ghiduri">Ghiduri fitness</a></li>
-            <li><a href="#despre">Despre noi</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <ul class="meniu">
+        <li>
+            <a href="#inceput">
+                <span class="fas fa-house" aria-hidden="true"></span>
+                <span class="text-meniu">Acasă</span>
+            </a>
+
+            <ul class="submeniu">
+                <li><a href="#zona1">Prezentare</a></li>
+                <li><a href="#zona2">Oferte</a></li>
+                <li><a href="#zona3">Evenimente</a></li>
+                <li><a href="#intrebari">Întrebări frecvente</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#produse">
+                <span class="fas fa-dumbbell" aria-hidden="true"></span>
+                <span class="text-meniu">Produse</span>
+            </a>
+
+            <ul class="submeniu">
+                <li><a href="#echipamente">Echipamente fitness</a></li>
+                <li><a href="#suplimente">Suplimente sportive</a></li>
+                <li><a href="#accesorii">Accesorii pentru sală</a></li>
+            </ul>
+        </li>
+
+        <li>
+            <a href="#ghiduri">
+                <span class="fas fa-book-open" aria-hidden="true"></span>
+                <span class="text-meniu">Ghiduri</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#despre">
+                <span class="fas fa-circle-info" aria-hidden="true"></span>
+                <span class="text-meniu">Despre noi</span>
+            </a>
+        </li>
+
+        <li>
+            <a href="#contact">
+                <span class="fas fa-envelope" aria-hidden="true"></span>
+                <span class="text-meniu">Contact</span>
+            </a>
+        </li>
+    </ul>
+</nav>
+
 </header>
 
 <main>
@@ -152,8 +189,8 @@
             <h2>Calendar FitCore</h2>
             <p>Evenimente și activități pentru comunitatea FitCore.</p>
             <ul>
-                <li><time datetime="2026-12-12T10:00">12 decembrie 2026, ora 10:00</time> – <b>Ziua porților deschise</b></li>
-                <li><time datetime="2026-12-19T12:00">19 decembrie 2026, ora 12:00</time> – <b>Workshop de nutriție</b></li>
+                <li><time datetime="2026-12-12T10:00">20 martie 2027, ora 10:00</time> - <b>Ziua porților deschise</b></li>
+                <li><time datetime="2026-12-19T12:00">19 aprilie 2027, ora 12:00</time> - <b>Atelier de nutriție</b></li>
             </ul>
         </section>
 
@@ -293,15 +330,6 @@
     <p>
         Pentru întrebări despre produse, livrare sau antrenamente, ne poți
         contacta folosind datele de mai jos.
-    </p>
-
-    <p>
-        Poți consulta documentația elementului
-        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter#attributes"
-           target="_blank"
-           rel="noopener noreferrer">
-            https://developer.mozilla.org/en-US/docs/Web/HTML/Element/meter<wbr>#attributes
-        </a>.
     </p>
 
     <p>
