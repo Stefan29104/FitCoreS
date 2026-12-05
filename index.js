@@ -69,6 +69,13 @@ app.get(["/", "/index", "/home"], (req, res) => {
     });
 });
 
+
+app.get("/despre", (req, res) => {
+    res.render("pagini/despre", {
+        titlu: "Despre FitCore"
+    });
+});
+
 app.use((req, res) => {
     afisareEroare(res, 404);
 });
@@ -79,3 +86,4 @@ app.listen(PORT, () => {
     console.log("Fișier index.js:", __filename);
     console.log("Director curent:", process.cwd());
 });
+
