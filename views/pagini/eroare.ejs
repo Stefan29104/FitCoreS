@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Mistrianu Ștefan">
+    <meta name="description" content="Pagina de eroare a site-ului FitCore.">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title><%= titlu %> - FitCore</title>
+
+    <link rel="stylesheet"
+          type="text/css"
+          href="/resurse/css/general.css">
+</head>
+
+<body>
+    <main class="pagina-eroare">
+        <h1><%= titlu %></h1>
+
+        <p><%= text %></p>
+
+        <img class="imagine-eroare"
+             src="/resurse/imagini/erori/<%= imagine %>"
+             alt="<%= titlu %>">
+
+        <p>
+            <a href="/">Înapoi la pagina principală</a>
+        </p>
+    </main>
+</body>
+</html>

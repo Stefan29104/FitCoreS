@@ -1,0 +1,31 @@
+{
+    "cale_baza": "resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Eroare neașteptată",
+        "text": "A apărut o problemă neașteptată pe site.",
+        "imagine": "default.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "Cerere invalidă",
+            "text": "Cererea trimisă către server nu este validă.",
+            "imagine": "400.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "Acces interzis",
+            "text": "Nu ai permisiunea să accesezi această resursă.",
+            "imagine": "403.png"
+        },
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "Pagina nu a fost găsită",
+            "text": "Pagina solicitată nu există pe site-ul FitCore.",
+            "imagine": "404.png"
+        }
+    ]
+}
