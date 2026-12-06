@@ -17,6 +17,9 @@ body {
     --culoare-coloana-para: #1e3a5f;
     --culoare-hover-rand: #28527a;
     --culoare-hover-celula: #5bc0be;
+    --culoare-link-vizitat: #9be7e5;
+    --culoare-spot-link: rgba(91, 192, 190, 0.45);
+
 
     margin: 0;
     padding: 1.5rem;
@@ -528,4 +531,47 @@ header {
         width: 100%;
         min-width: 0;
     }
+}
+
+/* Linkuri vizitate */
+a:visited {
+    color: var(--culoare-link-vizitat);
+}
+
+/* Simbol pentru linkurile externe */
+a[href^="http"]::before {
+    content: "⮳";
+    display: inline-block;
+    margin-right: 0.3em;
+    font-size: 1.5em;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+a[href^="http"]:hover::before {
+    color: var(--culoare-text);
+    transform: translateX(0.15em);
+}
+
+/* Pată radială pentru linkurile din main */
+main a {
+    background-image: radial-gradient(
+        circle,
+        var(--culoare-spot-link) 0%,
+        var(--culoare-spot-link) 40%,
+        transparent 80%,
+        transparent 100%
+    );
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 0 0;
+    transition: background-size 0.5s ease, color 0.3s ease;
+}
+
+main a:hover {
+    background-size: 100% 100%;
+}
+
+/* Border la apăsarea linkului */
+main a:active {
+    border: 2px solid var(--culoare-accent);
 }
