@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ro">
-<head>
+
     <%- include("../fragmente/head.ejs") %>
-</head>
 
 <body id="inceput">
     <%- include("../fragmente/header.ejs") %>
@@ -26,6 +25,8 @@
             </p>
         </section>
 
+        <hr class="hr-fitcore">
+
         <section>
             <h2>De ce FitCore?</h2>
             <p>
@@ -33,16 +34,43 @@
                 experiență simplă pentru utilizatori, indiferent de nivelul lor
                 de experiență.
             </p>
+
+            <div class="card p-3 my-3">
+                <div class="card-body">
+                    <h3 class="card-title">Program de antrenament gratuit</h3>
+                    <p class="card-text">Primești un ghid complet de nutriție și antrenament la orice comandă de peste 250 lei.</p>
+                    <a href="/#produse" class="btn btn-primary me-2">Vezi produsele</a>
+                    <a href="/#contact" class="btn btn-secondary">Contactează-ne</a>
+                </div>
+            </div>
         </section>
-        <div class="card p-3 my-3">
-    <div class="card-body">
-        <h3 class="card-title">Program de antrenament gratuit</h3>
-        <p class="card-text">Primești un ghid complet de nutriție și antrenament la orice comandă de peste 250 lei.</p>
-        <a href="/#produse" class="btn btn-primary me-2">Vezi produsele</a>
-        <a href="/despre" class="btn btn-secondary">Află mai multe</a>
-    </div>
-</div>
+
+        <section>
+            <div class="container-reflexie">
+                <h2 class="text-reflexie" data-text="Ghiduri rapide de antrenament">Ghiduri rapide de antrenament</h2>
+            </div>
+
+            <div class="text-coloane">
+                <p>
+                    <strong>Antrenament piept și umeri:</strong> Începe fiecare sesiune cu 5-10 minute de încălzire articulară,
+                    continuă cu împins cu gantere din plan orizontal și înclinat (3-4 serii a câte 8-12 repetări),
+                    apoi finalizează cu fluturări și ridicări laterale pentru control muscular și stabilitate.
+                </p>
+                <p>
+                    <strong>Antrenament spate și abdomen:</strong> Concentrează-te pe mișcări controlate la ramat cu gantera
+                    sau cu banda elastică, menținând spatele drept pe tot parcursul execuției. Completează rutina cu
+                    exerciții de planșă și abdomene pentru întărirea zonei mediane.
+                </p>
+            </div>
+        </section>
     </main>
+
+    <a href="#inceput"
+       id="link-top"
+       title="Revino la începutul paginii"
+       aria-label="Revino la începutul paginii">
+        <span aria-hidden="true">&#5123;</span>
+    </a>
 
     <%- include("../fragmente/footer.ejs") %>
 </body>
