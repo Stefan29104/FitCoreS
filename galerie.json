@@ -3,73 +3,74 @@
     "imagini": [
         {
             "cale_imagine": "galerie1.jpg",
-            "titlu": "Set gantere hexagonale",
-            "descriere": "Gantere din cauciuc pentru antrenamente de forță acasă sau la sală",
-            "timp": "00:00-14:00",
-            "alt": "Gantere hexagonale negre pe podeaua sălii",
-            "autor": "John Doe (CC-BY 4.0, Unsplash)"
+            "titlu": "Discuri și ganteră reglabilă",
+            "descriere": "Set de discuri din fontă și bară metalică pentru antrenamente de forță",
+            "timp": "00:00-23:59",
+            "alt": "Discuri de greutate din fontă și ganteră pe asfalt",
+            "autor": "Unsplash Community (CC-BY 4.0)"
         },
         {
-            "cale_imagine": "galerie2.jpg",
-            "titlu": "Halteră olimpică cu discuri",
-            "descriere": "Bară olimpică din oțel cromat pentru exerciții compuse",
-            "timp": "08:00-20:00",
-            "alt": "Halteră încărcată cu discuri de greutate"
+            "cale_imagine": "galerie2.png",
+            "titlu": "Antrenament intens cu kettlebell",
+            "descriere": "Exerciții de forță și stabilitate cu două greutăți kettlebell",
+            "timp": "08:00-22:00",
+            "alt": "Sportiv ridicând două greutăți kettlebell în sală"
         },
         {
             "cale_imagine": "galerie3.jpg",
-            "titlu": "Kettlebell din fontă",
-            "descriere": "Greutate kettlebell pentru antrenamente funcționale și cardio",
-            "timp": "06:00-18:00"
+            "titlu": "Alergare pe bandă",
+            "descriere": "Sesiune cardio pe bandă de alergare modernă",
+            "timp": "06:00-20:00",
+            "alt": "Persoană alergând pe bandă într-o sală luminoasă"
         },
         {
-            "cale_imagine": "galerie4.jpg",
-            "titlu": "Pudră proteică Whey",
-            "descriere": "Supliment proteic din zer pentru refacere musculară rapidă",
+            "cale_imagine": "galerie4.png",
+            "titlu": "Tracțiuni la helcometru",
+            "descriere": "Antrenament pentru musculatura spatelui la aparat cu scripete",
             "timp": "09:00-23:59",
-            "alt": "Recipient cu pudră proteică și shaker"
+            "alt": "Sportivă executând tracțiuni la aparatul de spate"
         },
         {
             "cale_imagine": "galerie5.jpg",
-            "titlu": "Set benzi elastice",
-            "descriere": "Benzi de rezistență progresivă pentru mobilitate și tonifiere",
-            "timp": "00:00-23:59"
+            "titlu": "Focus și determinare",
+            "descriere": "Pregătire mentală înainte de o serie grea la sală",
+            "timp": "00:00-23:59",
+            "alt": "Portret alb-negru al unui sportiv în sală"
         },
         {
             "cale_imagine": "galerie6.jpg",
-            "titlu": "Saltea fitness antiderapantă",
-            "descriere": "Saltea groasă pentru yoga, stretching și exerciții la sol",
-            "timp": "07:00-22:00"
+            "titlu": "Flexii cu gantere",
+            "descriere": "Exerciții de izolare pentru brațe cu gantere hexagonale",
+            "timp": "07:00-21:00",
+            "alt": "Sportivă lucrând brațele cu două gantere"
         },
         {
             "cale_imagine": "galerie7.jpg",
-            "titlu": "Coardă de sărit rapidă",
-            "descriere": "Coardă cu rulmenți metalici pentru încălzire și rezistență",
-            "timp": "10:00-23:59"
-        },
-        {
-            "cale_imagine": "galerie7.jpg",
-            "titlu": "Mănuși pentru sală",
-            "descriere": "Mănuși cu protecție pentru încheietură și aderență sporită",
-            "timp": "00:00-16:00"
+            "titlu": "Gantere și saltea fitness",
+            "descriere": "Echipament esențial pentru antrenamentele de acasă",
+            "timp": "00:00-18:00",
+            "alt": "Două gantere negre așezate pe o saltea fitness"
         },
         {
             "cale_imagine": "galerie8.jpg",
-            "titlu": "Shaker sport 700ml",
-            "descriere": "Recipient gradat fără BPA pentru hidratare în timpul antrenamentului",
-            "timp": "12:00-23:59"
+            "titlu": "Antrenament cu frânghii battle ropes",
+            "descriere": "Exerciții explozive pentru rezistență și forță funcțională",
+            "timp": "10:00-23:59",
+            "alt": "Sportivă antrenându-se cu frânghii groase în sală"
         },
         {
             "cale_imagine": "galerie9.jpg",
-            "titlu": "Minge medicinală",
-            "descriere": "Minge cu suprafață texturată pentru antrenamente explozive",
-            "timp": "00:00-23:59"
+            "titlu": "Pregătire cu magneziu",
+            "descriere": "Aplicare de pudră de magneziu pentru aderență maximă la bară",
+            "timp": "00:00-23:59",
+            "alt": "Sportiv aplicând magneziu pe palme înainte de exercițiu"
         },
         {
             "cale_imagine": "galerie10.jpg",
-            "titlu": "Bancă reglabilă fitness",
-            "descriere": "Bancă multifuncțională cu spătar ajustabil pe 6 niveluri",
-            "timp": "14:00-23:59"
+            "titlu": "Cardio în doi",
+            "descriere": "Antrenament de rezistență pe benzi de alergare cu vedere panoramică",
+            "timp": "08:00-23:59",
+            "alt": "Doi sportivi alergând pe benzi lângă fereastră"
         }
     ]
 }
