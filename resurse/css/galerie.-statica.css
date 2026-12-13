@@ -1,0 +1,101 @@
+#galerie-statica {
+    width: 100%;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background-color: var(--fundal-zone);
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+}
+
+.grid-galerie {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    counter-reset: index-galerie;
+}
+
+/* Grid 3x4 pe ecran mare cu 2 spatii libere la mijloc (randul 2, coloanele 2 si 3) */
+.item-galerie:nth-child(5) {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+}
+
+.item-galerie:nth-child(6) {
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+}
+
+.item-galerie {
+    position: relative;
+    margin: 0;
+    padding: 0.6rem;
+    background-color: var(--fundal-principal);
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.7rem;
+    overflow: visible;
+    counter-increment: index-galerie;
+}
+
+.item-galerie picture,
+.item-galerie img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.item-galerie img {
+    transform-origin: bottom center;
+    transition: transform 1.25s ease;
+}
+
+.item-galerie:hover img {
+    transform: scale(1.3);
+    z-index: 5;
+    position: relative;
+}
+
+.item-galerie figcaption {
+    margin-top: 0.6rem;
+    padding: 0.4rem 0.6rem;
+    border-radius: 0.4rem;
+    color: var(--culoare-text);
+    background-color: transparent;
+    font-style: normal;
+    transition: background-color 1.25s ease, color 1.25s ease;
+}
+
+.item-galerie figcaption::before {
+    content: counter(index-galerie, lower-alpha) ". ";
+    font-weight: bold;
+    color: var(--culoare-accent);
+}
+
+.item-galerie:hover figcaption {
+    background-color: var(--culoare-accent);
+    color: var(--fundal-principal);
+}
+
+.item-galerie:hover figcaption::before {
+    color: var(--fundal-principal);
+}
+
+/* Ecran mediu: 2 coloane */
+@media screen and (max-width: 1000px) {
+    .grid-galerie {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .item-galerie:nth-child(5),
+    .item-galerie:nth-child(6) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Ecran mic: 1 coloana */
+@media screen and (max-width: 700px) {
+    .grid-galerie {
+        grid-template-columns: 1fr;
+    }
+}

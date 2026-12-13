@@ -1,0 +1,22 @@
+<section id="galerie-statica">
+    <h2>Galerie echipamente FitCore</h2>
+    <div class="grid-galerie">
+        <% for (let img of imagini) { %>
+            <figure class="item-galerie">
+                <picture>
+                    <source media="(max-width: 700px)" srcset="<%= img.cale_mic %>">
+                    <source media="(max-width: 1000px)" srcset="<%= img.cale_mediu %>">
+                    <img src="<%= img.cale_mare %>"
+                         alt="<%= img.alt || img.titlu %>"
+                         title="<%= img.descriere %>">
+                </picture>
+                <figcaption>
+                    <span class="titlu-img"><%= img.titlu %></span>
+                    <% if (img.autor) { %>
+                        <small class="autor-img"> – Foto: <%= img.autor %></small>
+                    <% } %>
+                </figcaption>
+            </figure>
+        <% } %>
+    </div>
+</section>
