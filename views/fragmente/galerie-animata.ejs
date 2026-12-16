@@ -1,0 +1,13 @@
+<section id="sectiune-galerie-animata">
+    <h2>Prezentare dinamică echipamente FitCore</h2>
+    <div class="galerie-animata">
+        <% for (let img of imaginiAnimate) { %>
+            <figure>
+                <img src="/<%= caleGalerie %>/<%= img.cale_imagine %>"
+                     alt="<%= img.alt || img.titlu %>"
+                     title="<%= img.descriere %>">
+                <figcaption><%= img.titlu %></figcaption>
+            </figure>
+        <% } %>
+    </div>
+</section>

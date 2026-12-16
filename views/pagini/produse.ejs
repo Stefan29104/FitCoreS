@@ -162,7 +162,27 @@
                         <!-- Coloana 2: categorie si descriere -->
                         <div class="col-dreapta">
                             <p class="categorie-produs"><span class="nume-caract">Categorie:</span> <%= prod.categorie %> (<%= prod.subcategorie %>)</p>
-                            <p class="descriere-produs"><%= prod.descriere %></p>
+                            <div class="accordion mt-2" id="acc-prod-<%= prod.id %>">
+    <div class="accordion-item">
+        <h4 class="accordion-header" id="heading-acc-<%= prod.id %>">
+            <button class="accordion-button collapsed py-2" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#collapse-acc-<%= prod.id %>"
+                    aria-expanded="false"
+                    aria-controls="collapse-acc-<%= prod.id %>">
+                Descriere și detalii produs
+            </button>
+        </h4>
+        <div id="collapse-acc-<%= prod.id %>"
+             class="accordion-collapse collapse"
+             data-acc-id="<%= prod.id %>"
+             aria-labelledby="heading-acc-<%= prod.id %>">
+            <div class="accordion-body">
+                <p class="descriere-produs mb-0"><%= prod.descriere %></p>
+            </div>
+        </div>
+    </div>
+</div>
                         </div>
                     </div>
                 </article>

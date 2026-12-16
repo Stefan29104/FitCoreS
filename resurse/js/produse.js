@@ -183,3 +183,37 @@ window.addEventListener("DOMContentLoaded", () => {
         mesajFaraProduse.classList.add("d-none");
     });
 });
+
+// Gestionare stare acordeoane Bootstrap in localStorage (Cerinta bootstrap_js_)
+const cheieAcordeoane = "stare-acordeoane-fitcore";
+let acordeoaneDeschise = [];
+try {
+    acordeoaneDeschise = JSON.parse(localStorage.getItem(cheieAcordeoane)) || [];
+} catch (e) {
+    acordeoaneDeschise = [];
+}
+
+document.querySelectorAll(".accordion-collapse").forEach(collapseEl => {
+    const idProd = collapseEl.dataset.accId;
+    const btn = document.querySelector(`[data-bs-target="#collapse-acc-${idProd}"]`);
+
+    if (acordeoaneDeschise.includes(idProd)) {
+        collapseEl.classList.add("show");
+        if (btn) {
+            btn.classList.remove("collapsed");
+            btn.setAttribute("aria-expanded", "true");
+        }
+    }
+
+    collapseEl.addEventListener("shown.bs.collapse", () => {
+        if (!acordeoaneDeschise.includes(idProd)) {
+            acordeoaneDeschise.push(idProd);
+            localStorage.setItem(cheieAcordeoane, JSON.stringify(acordeoaneDeschise));
+        }
+    });
+
+    collapseEl.addEventListener("hidden.bs.collapse", () => {
+        acordeoaneDeschise = acordeoaneDeschise.filter(id => id !== idProd);
+        localStorage.setItem(cheieAcordeoane, JSON.stringify(acordeoaneDeschise));
+    });
+});

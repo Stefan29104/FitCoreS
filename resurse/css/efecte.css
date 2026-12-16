@@ -1,0 +1,129 @@
+/* Schimbarea afisarii textului selectat */
+::selection {
+    background-color: var(--culoare-accent);
+    color: var(--fundal-principal);
+}
+
+/* Text pe coloane */
+.text-coloane {
+    column-count: 2;
+    column-gap: 2rem;
+    column-rule: 2px solid var(--culoare-border);
+    text-align: justify;
+}
+
+@media screen and (max-width: 1000px) {
+    .text-coloane {
+        column-count: 1;
+        column-rule: none;
+    }
+}
+
+/* Stilizare hr */
+hr.hr-fitcore {
+    position: relative;
+    height: 3px;
+    margin: 2.2rem 1rem;
+    border: none;
+    background-color: var(--culoare-accent);
+    overflow: visible;
+}
+
+hr.hr-fitcore::before,
+hr.hr-fitcore::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+}
+
+hr.hr-fitcore::before {
+    left: -12px;
+    border-left: 14px solid var(--culoare-accent);
+}
+
+hr.hr-fitcore::after {
+    right: -12px;
+    border-right: 14px solid var(--culoare-accent);
+}
+
+/* Reflexie text */
+.container-reflexie {
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.text-reflexie {
+    position: relative;
+    display: inline-block;
+    margin: 0;
+    color: var(--culoare-accent);
+    cursor: pointer;
+}
+
+.text-reflexie::after {
+    content: attr(data-text);
+    position: absolute;
+    left: 0;
+    top: 85%;
+    width: 100%;
+    color: var(--culoare-accent);
+    opacity: 0.45;
+    filter: blur(2px);
+    transform: scaleY(-0.75);
+    transform-origin: top;
+    pointer-events: none;
+    transition: transform 0.5s ease, opacity 0.5s ease, filter 0.5s ease;
+}
+
+.text-reflexie:hover::after {
+    transform: scaleY(-1.25);
+    opacity: 0.65;
+    filter: blur(1.5px);
+}
+
+/* Efect duotone */
+.duotone-fitcore {
+    position: relative;
+    width: 100%;
+    max-width: 45rem;
+    height: 22rem;
+    margin: 1.5rem auto;
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+    background-image: url("/resurse/imagini/fitcore-mare.jpg");
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.duotone-fitcore::before,
+.duotone-fitcore::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transition: background-color 0.6s ease;
+    pointer-events: none;
+}
+
+.duotone-fitcore::before {
+    background-color: #0B132B;
+    mix-blend-mode: lighten;
+}
+
+.duotone-fitcore::after {
+    background-color: #5BC0BE;
+    mix-blend-mode: multiply;
+}
+
+.duotone-fitcore:hover::before {
+    background-color: #1e1b4b;
+}
+
+.duotone-fitcore:hover::after {
+    background-color: #38bdf8;
+}

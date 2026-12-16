@@ -2,7 +2,11 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
-const { Pool } = require("pg");
+
+const AccesBD = require("./module_proprii/accesbd.js");
+const Drepturi = require("./module_proprii/drepturi.js");
+const { RolFactory } = require("./module_proprii/roluri.js");
+const Utilizator = require("./module_proprii/utilizator.js");
 
 let sharp = null;
 try {
@@ -24,13 +28,8 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
-const pool = new Pool({
-    user: "fitcore_user",
-    host: "localhost",
-    database: "fitcore",
-    password: "fitcore_pass",
-    port: 5432
-});
+const bd = AccesBD.getInstanta();
+const pool = bd.client;
 
 // Middleware care preia automat valorile enumeratiei categorie_produs din BD pentru meniu
 app.use(async (req, res, next) => {
@@ -97,6 +96,12 @@ if (!fs.existsSync(obGlobal.folderCss)) {
     fs.mkdirSync(obGlobal.folderCss, { recursive: true });
 }
 
+/**
+ * Compileaza un fisier SCSS intr-un fisier CSS si salveaza o copie de backup cu timestamp.
+ * @param {string} caleScss - Calea relativa sau absoluta catre fisierul SCSS sursa
+ * @param {string} [caleCss] - Calea relativa sau absoluta catre fisierul CSS destinatie
+ * @returns {void}
+ */
 function compileazaScss(caleScss, caleCss) {
     const caleAbsScss = path.isAbsolute(caleScss)
         ? caleScss
@@ -117,7 +122,6 @@ function compileazaScss(caleScss, caleCss) {
             : path.join(obGlobal.folderCss, caleCss);
     }
 
-    // Salvare versiune veche in backup cu timestamp
     if (fs.existsSync(caleAbsCss)) {
         const folderBackupCss = path.join(__dirname, "backup", "resurse", "css");
         if (!fs.existsSync(folderBackupCss)) {
@@ -138,7 +142,15 @@ function compileazaScss(caleScss, caleCss) {
         const rezultat = sass.compile(caleAbsScss, {
             sourceMap: true,
             quietDeps: true,
-            silenceDeprecations: ["import", "global-builtin", "color-functions", "mixed-decls"]
+            silenceDeprecations: [
+                "import",
+                "global-builtin",
+                "color-functions",
+                "mixed-decls",
+                "if-function",
+                "slash-div",
+                "legacy-js-api"
+            ]
         });
         fs.writeFileSync(caleAbsCss, rezultat.css);
     } catch (err) {
@@ -146,7 +158,6 @@ function compileazaScss(caleScss, caleCss) {
     }
 }
 
-// Compilare initiala scss
 const fisiereScss = fs.readdirSync(obGlobal.folderScss);
 for (const fisier of fisiereScss) {
     if (path.extname(fisier) === ".scss") {
@@ -154,7 +165,6 @@ for (const fisier of fisiereScss) {
     }
 }
 
-// Urmarire modificari scss
 fs.watch(obGlobal.folderScss, (eveniment, numeFisier) => {
     if (numeFisier && path.extname(numeFisier) === ".scss" && numeFisier !== "galerie-animata.scss") {
         const caleCompleta = path.join(obGlobal.folderScss, numeFisier);
@@ -166,7 +176,10 @@ fs.watch(obGlobal.folderScss, (eveniment, numeFisier) => {
     }
 });
 
-// Verificare date galerie la pornirea serverului
+/**
+ * Verifica existenta folderului galeriei si a fisierelor imagine declarate in galerie.json.
+ * @returns {void}
+ */
 function verificaGalerie() {
     const caleFolder = path.join(__dirname, dateGalerie.cale_galerie);
     if (!fs.existsSync(caleFolder)) {
@@ -183,6 +196,12 @@ function verificaGalerie() {
 }
 verificaGalerie();
 
+/**
+ * Verifica daca ora curenta (exprimata in minute) se incadreaza intr-un interval orar dat.
+ * @param {string} interval - Intervalul orar in format "HH:MM-HH:MM"
+ * @param {number} oraCurentaMinute - Numarul de minute scurse de la miezul noptii
+ * @returns {boolean} True daca ora se incadreaza in interval, false altfel
+ */
 function verificaIntervalOrar(interval, oraCurentaMinute) {
     const [startStr, endStr] = interval.split("-");
     const [h1, m1] = startStr.split(":").map(Number);
@@ -194,6 +213,11 @@ function verificaIntervalOrar(interval, oraCurentaMinute) {
     return oraCurentaMinute >= startMinute && oraCurentaMinute <= endMinute;
 }
 
+/**
+ * Filtreaza imaginile galeriei dupa intervalul orar si genereaza variantele redimensionate WebP.
+ * @param {string} [dataTest] - Data optionala pentru testarea intervalelor orare
+ * @returns {Promise<Array<Object>>} Lista de imagini pregatite pentru afisare
+ */
 async function obtineImaginiGalerie(dataTest) {
     if (!dateGalerie.imagini || dateGalerie.imagini.length === 0) {
         return [];
@@ -254,6 +278,10 @@ async function obtineImaginiGalerie(dataTest) {
     return rezultat;
 }
 
+/**
+ * Selecteaza un numar impar aleatoriu de imagini si recompileaza SCSS-ul galeriei animate.
+ * @returns {Array<Object>} Vectorul de imagini selectate pentru animatie
+ */
 function pregatesteGalerieAnimata() {
     if (!dateGalerie.imagini || dateGalerie.imagini.length < 5) {
         return [];
@@ -275,6 +303,12 @@ function pregatesteGalerieAnimata() {
     return imaginiAnimate;
 }
 
+/**
+ * Randeaza pagina de eroare corespunzatoare codului HTTP primit.
+ * @param {Object} res - Obiectul Express Response
+ * @param {number} identificator - Codul numeric al erorii (ex. 400, 403, 404, 500)
+ * @returns {void}
+ */
 function afisareEroare(res, identificator) {
     const eroare = dateErori.info_erori.find(
         element => element.identificator === identificator

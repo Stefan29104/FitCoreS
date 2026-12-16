@@ -14,7 +14,7 @@
     counter-reset: index-galerie;
 }
 
-/* Grid 3x4 pe ecran mare cu 2 spatii libere la mijloc (randul 2, coloanele 2 si 3) */
+/* Grid 3x4 pe ecran mare cu 2 spatii goale la mijloc */
 .item-galerie:nth-child(5) {
     grid-column: 1 / 2;
     grid-row: 2 / 3;
@@ -39,7 +39,7 @@
 .item-galerie picture,
 .item-galerie img {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 0.5rem;
 }

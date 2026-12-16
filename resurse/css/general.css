@@ -642,3 +642,69 @@ main a:hover {
 main a:active {
     border: 2px solid var(--culoare-accent);
 }
+
+/* Banner cookies - Etapa 7 (cerinta animatie-banner) */
+@keyframes animatieBannerCookies {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+        background-color: var(--culoare-secundara);
+    }
+    50% {
+        opacity: 0.45;
+        background-color: var(--culoare-accent);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0.75;
+        background-color: var(--fundal-zone);
+    }
+}
+
+#banner {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    z-index: 9998;
+    width: 25vw;
+    height: 25vw;
+    margin: 0;
+    padding: 1.2vw;
+    box-sizing: border-box;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 1.25vw;
+    color: var(--culoare-text);
+    background-color: var(--fundal-zone);
+    border: 2px solid var(--culoare-accent);
+    border-top-right-radius: 0.8rem;
+    opacity: 0.75;
+    transform-origin: bottom left;
+    animation: animatieBannerCookies 5s ease-out forwards;
+}
+
+@media screen and (max-width: 1000px) {
+    #banner {
+        width: 35vw;
+        height: 35vw;
+        font-size: 2vw;
+        animation: none;
+        transform: scale(1);
+        opacity: 0.75;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    #banner {
+        width: 55vw;
+        height: auto;
+        min-height: 35vw;
+        font-size: 3.2vw;
+        animation: none;
+        transform: scale(1);
+        opacity: 0.75;
+    }
+}

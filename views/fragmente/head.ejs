@@ -12,17 +12,22 @@
 
 <!-- Bootstrap customizat PRIMUL -->
 <link rel="stylesheet" type="text/css" href="/resurse/css/custom.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-<!-- Stilurile tale existente -->
+<!-- Stilurile existente -->
 <link rel="stylesheet" type="text/css" href="/resurse/css/general.css">
 <link rel="stylesheet" type="text/css" href="/resurse/css/meniu.css">
-<link rel="stylesheet" type="text/css" href="/resurse/css/galerie.css">
 <link rel="stylesheet" type="text/css" href="/resurse/css/galerie-animata.css">
 <link rel="stylesheet" type="text/css" href="/resurse/css/produse.css">
+
+<!-- Bootstrap JS Bundle (necesar pentru Accordion) + Cookies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="/resurse/js/cookies.js" defer></script>
+
 <script>
     const temaSalvata = localStorage.getItem("tema-fitcore");
     if (temaSalvata === "light") {
         document.documentElement.classList.add("tema-light");
     }
 </script>
+
+<script src="/resurse/js/cookies.js" defer></script>

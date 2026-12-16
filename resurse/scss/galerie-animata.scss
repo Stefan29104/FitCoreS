@@ -1,0 +1,110 @@
+$nr-imagini: 7 !default;
+$timp-per-imagine: 3s;
+$durata-totala: $nr-imagini * $timp-per-imagine;
+
+#sectiune-galerie-animata {
+    width: 100%;
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    background-color: var(--fundal-zone);
+    border: 2px solid var(--culoare-border);
+    border-radius: 0.8rem;
+}
+
+.galerie-animata {
+    position: relative;
+    width: 26rem;
+    height: 26rem;
+    margin: 1.5rem auto;
+    border: 14px solid transparent;
+    border-image: url("/resurse/imagini/fitcore-mic.jpg") 30 round;
+    background-color: var(--fundal-principal);
+    overflow: hidden;
+}
+
+.galerie-animata figure {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    animation: animatie-galerie #{$durata-totala} linear infinite;
+    animation-fill-mode: backwards;
+}
+
+.galerie-animata img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.galerie-animata figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 0.5rem;
+    text-align: center;
+    font-style: normal;
+    color: var(--culoare-text);
+    background-color: rgba(11, 19, 43, 0.8);
+}
+
+@for $i from 1 through $nr-imagini {
+    .galerie-animata figure:nth-child(#{$i}) {
+        z-index: #{$nr-imagini - $i + 1};
+        animation-delay: #{($i - 1) * $timp-per-imagine};
+    }
+}
+
+/* Pauza la hover pe galerie */
+.galerie-animata:hover figure {
+    animation-play-state: paused;
+}
+
+@keyframes animatie-galerie {
+    0% {
+        clip-path: circle(75% at 50% 50%);
+        transform: rotate(0deg);
+        opacity: 1;
+        z-index: #{$nr-imagini + 2};
+    }
+    #{calc(50% / $nr-imagini)} {
+        clip-path: circle(75% at 50% 50%);
+        transform: rotate(0deg);
+        opacity: 1;
+        z-index: #{$nr-imagini + 2};
+    }
+    #{calc(75% / $nr-imagini)} {
+        clip-path: circle(38% at 50% 50%);
+        transform: rotate(0deg);
+        opacity: 0.95;
+        z-index: #{$nr-imagini + 2};
+    }
+    #{calc(100% / $nr-imagini)} {
+        clip-path: circle(0% at 50% 50%);
+        transform: rotate(360deg);
+        opacity: 0;
+        z-index: #{$nr-imagini + 2};
+    }
+    #{calc(100% / $nr-imagini) + 0.01%} {
+        clip-path: circle(75% at 50% 50%);
+        transform: rotate(0deg);
+        opacity: 1;
+        z-index: 1;
+    }
+    100% {
+        clip-path: circle(75% at 50% 50%);
+        transform: rotate(0deg);
+        opacity: 1;
+        z-index: 1;
+    }
+}
+
+/* Nu se afiseaza pe ecran mediu si mic */
+@media screen and (max-width: 1000px) {
+    #sectiune-galerie-animata {
+        display: none;
+    }
+}
