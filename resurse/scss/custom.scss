@@ -1,0 +1,54 @@
+// 1. Variabile proprii pentru tema FitCore
+$fitcore-primary: #5BC0BE;
+$fitcore-secondary: #3A506B;
+$fitcore-dark: #0B132B;
+$fitcore-light: #F1F5F9;
+
+$btn-custom-radius: 0.6rem;
+$btn-custom-border-width: 2px;
+
+// 2. Suprascrierea variabilelor Bootstrap (inainte de @import)
+$primary: $fitcore-primary;
+$secondary: $fitcore-secondary;
+$dark: $fitcore-dark;
+$light: $fitcore-light;
+
+$body-bg: $fitcore-dark;
+$body-color: $fitcore-light;
+
+$font-family-sans-serif: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+$border-radius: 0.5rem;
+$border-radius-sm: 0.35rem;
+$border-radius-lg: 0.75rem;
+
+$btn-border-radius: $btn-custom-radius;
+$btn-border-width: $btn-custom-border-width;
+$input-border-radius: $btn-custom-radius;
+$input-border-width: $btn-custom-border-width;
+
+$h1-font-size: 2.2rem;
+$h2-font-size: 1.65rem;
+$h3-font-size: 1.3rem;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 701px,
+  lg: 1001px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// Customizare input type="range" (bulina cu 50% mai mare decat font-size html = 1.5rem)
+$form-range-thumb-width: 1.5rem;
+$form-range-thumb-height: 1.5rem;
+$form-range-thumb-bg: $fitcore-primary;
+$form-range-thumb-active-bg: #7ee0de;
+$form-range-track-bg: #64748B;
+$form-range-track-height: 0.55rem;
+$form-range-track-border-radius: 1rem;
+
+
+// 3. Import Bootstrap
+@import "../../node_modules/bootstrap/scss/bootstrap";

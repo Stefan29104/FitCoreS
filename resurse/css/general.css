@@ -1,3 +1,51 @@
+:root {
+    --fundal-principal: #0B132B;
+    --fundal-zone: #1C2541;
+    --culoare-accent: #5BC0BE;
+    --culoare-secundara: #3A506B;
+    --culoare-text: #F1F5F9;
+    --culoare-border: #5BC0BE;
+    --culoare-coloana-impara: #172554;
+    --culoare-coloana-para: #1e3a5f;
+    --culoare-hover-rand: #28527a;
+    --culoare-hover-celula: #5bc0be;
+    --culoare-link-vizitat: #9be7e5;
+    --culoare-spot-link: rgba(91, 192, 190, 0.45);
+}
+
+html.tema-light {
+    --fundal-principal: #F1F5F9;
+    --fundal-zone: #FFFFFF;
+    --culoare-accent: #1D7874;
+    --culoare-secundara: #CBD5E1;
+    --culoare-text: #0B132B;
+    --culoare-border: #1D7874;
+    --culoare-coloana-impara: #E2E8F0;
+    --culoare-coloana-para: #CBD5E1;
+    --culoare-hover-rand: #94A3B8;
+    --culoare-hover-celula: #1D7874;
+    --culoare-link-vizitat: #0F5132;
+    --culoare-spot-link: rgba(29, 120, 116, 0.25);
+}
+/* Adaptare bara de navigare si submeniu la tema Light */
+html.tema-light #meniu-principal,
+html.tema-light #meniu-principal .meniu > li,
+html.tema-light #meniu-principal .submeniu,
+html.tema-light #meniu-principal .submeniu li {
+    background-color: var(--fundal-zone) !important;
+    color: var(--culoare-text) !important;
+    border-color: var(--culoare-border) !important;
+}
+
+html.tema-light #meniu-principal a {
+    color: var(--culoare-text) !important;
+}
+
+html.tema-light #meniu-principal a:hover,
+html.tema-light #meniu-principal li:hover > a {
+    background-color: var(--culoare-accent) !important;
+    color: #FFFFFF !important;
+}
 * {
     box-sizing: border-box;
 }
@@ -8,28 +56,30 @@ html {
 }
 
 body {
-    --fundal-principal: #0B132B;
-    --fundal-zone: #1C2541;
-    --culoare-border: #3A506B;
-    --culoare-accent: #5BC0BE;
-    --culoare-text: #F1F5F9;
-    --culoare-coloana-impara: #172554;
-    --culoare-coloana-para: #1e3a5f;
-    --culoare-hover-rand: #28527a;
-    --culoare-hover-celula: #5bc0be;
-    --culoare-link-vizitat: #9be7e5;
-    --culoare-spot-link: rgba(91, 192, 190, 0.45);
-
-
     margin: 0;
     padding: 1.5rem;
-    background-color: var(--fundal-principal);
-    color: var(--culoare-text);
+    font-family: "Montserrat", Arial, sans-serif;
+    background-color: var(--fundal-principal) !important;
+    color: var(--culoare-text) !important;
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Adaptare inputuri Bootstrap la tema Light */
+html.tema-light .form-control,
+html.tema-light .form-select {
+    background-color: #FFFFFF;
+    color: #0B132B;
+    border-color: #1D7874;
+}
+
+html.tema-light .form-floating > label {
+    color: #3A506B;
 }
 
 header,
 #grid-pagina > section,
+.pagina-despre > section,
 #contact,
 footer {
     margin-bottom: 1.5rem;
@@ -37,13 +87,17 @@ footer {
     background-color: var(--fundal-zone);
     border: 2px solid var(--culoare-border);
     border-radius: 0.8rem;
-    box-shadow: 0 0.4rem 1rem var(--fundal-principal);
+    box-shadow: 0 0.4rem 1rem rgba(0, 0, 0, 0.25);
 }
 
 h1,
 h2,
 h3 {
     color: var(--culoare-accent);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 0.5rem;
+    margin-bottom: 0.8rem;
 }
 
 h1 {
@@ -53,6 +107,16 @@ h1 {
 h2 {
     border-bottom: 2px solid var(--culoare-accent);
     padding-bottom: 0.4rem;
+}
+
+p {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 a {
@@ -150,6 +214,7 @@ figcaption {
 
     header,
     #grid-pagina > section,
+    .pagina-despre > section,
     #contact,
     footer {
         padding: 1rem;
@@ -279,7 +344,7 @@ figcaption {
     height: 3.2rem;
     border: 2px solid var(--culoare-accent);
     border-radius: 0.7rem;
-    box-shadow: 0 0.25rem 0.7rem var(--fundal-principal);
+    box-shadow: 0 0.25rem 0.7rem rgba(0, 0, 0, 0.35);
     color: var(--culoare-text);
     background-color: var(--culoare-border);
     opacity: 0.65;
@@ -389,13 +454,14 @@ header {
 
     body {
         padding: 0;
-        color: #000;
-        background: #fff;
+        color: #000 !important;
+        background: #fff !important;
     }
 
     header,
     footer,
     #grid-pagina > section,
+    .pagina-despre > section,
     #contact {
         background: #fff;
         border: 0;
@@ -438,6 +504,7 @@ header {
     }
 
     #grid-pagina > section,
+    .pagina-despre > section,
     #contact {
         margin-bottom: 1rem;
         padding: 0;

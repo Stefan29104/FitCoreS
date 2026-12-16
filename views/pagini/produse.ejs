@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <%- include("../fragmente/head.ejs") %>
+</head>
+<body id="inceput">
+    <%- include("../fragmente/header.ejs") %>
+
+    <main class="container-fluid my-4">
+        <h2 class="mb-3">Catalog echipamente și suplimente FitCore</h2>
+
+        <!-- Sectiune filtre (nu este <form>) -->
+        <section id="sectiune-filtre" class="p-3 mb-4 rounded border">
+            <h3 class="mb-3">Filtrare și sortare produse</h3>
+
+            <div class="row g-3 align-items-end">
+                <!-- 1. Textarea cu floating label (nume produs - incepe cu) -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="form-floating">
+                        <textarea class="form-control" placeholder="Nume produs" id="inp-nume" style="height: 70px"></textarea>
+                        <label for="inp-nume">Nume produs (începe cu...)</label>
+                        <div class="invalid-feedback">Numele nu poate conține doar cifre sau caractere invalide!</div>
+                    </div>
+                </div>
+
+                <!-- 2. Input text (cuvant cheie in descriere) -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-descriere" class="form-label">Cuvânt cheie în descriere:</label>
+                    <input type="text" class="form-control" id="inp-descriere" placeholder="ex: oțel, silențioasă, forță...">
+                </div>
+
+                <!-- 3. Input range (pret) -->
+                <div class="col-12 col-md-6 col-lg-4">
+                    <label for="inp-pret" class="form-label">Preț maxim:</label>
+                    <div class="d-flex align-items-center gap-2">
+                        <span><%= pretMin %></span>
+                        <input type="range" class="form-range" id="inp-pret" min="<%= pretMin %>" max="<%= pretMax %>" value="<%= pretMax %>" step="5">
+                        <span class="text-nowrap"><%= pretMax %> (<span id="val-pret"><%= pretMax %></span> lei)</span>
+                    </div>
+                </div>
+
+                <!-- 4. Datalist (subcategorie) -->
+                <div class="col-12 col-md-6 col-lg-3">
+                    <label for="inp-subcategorie" class="form-label">Subcategorie:</label>
+                    <input class="form-control" list="lista-subcategorii" id="inp-subcategorie" placeholder="Alege sau scrie...">
+                    <datalist id="lista-subcategorii">
+                        <% for (let sub of subcategorii) { %>
+                            <option value="<%= sub %>">
+                        <% } %>
+                    </datalist>
+                </div>
+
+                <!-- 5. Radio toggle buttons (material) -->
+                <div class="col-12 col-lg-5">
+                    <span class="form-label d-block">Material:</span>
+                    <div class="btn-group flex-wrap" role="group" aria-label="Filtru material">
+                        <input type="radio" class="btn-check" name="gr-material" id="mat-oricare" value="oricare" checked>
+                        <label class="btn btn-outline-primary btn-sm" for="mat-oricare">Oricare</label>
+
+                        <% for (let mat of materiale) { %>
+                            <input type="radio" class="btn-check" name="gr-material" id="mat-<%= mat %>" value="<%= mat %>">
+                            <label class="btn btn-outline-primary btn-sm" for="mat-<%= mat %>"><%= mat %></label>
+                        <% } %>
+                    </div>
+                </div>
+
+                <!-- 6. Checkbox toggle button (noutati) -->
+                <div class="col-12 col-md-4 col-lg-4">
+                    <span class="form-label d-block">Secțiune specială:</span>
+                    <input type="checkbox" class="btn-check" id="inp-noutati" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="inp-noutati">Noutăți (adăugate recent)</label>
+                </div>
+
+                <!-- 7. Select simplu (livrare gratuita) -->
+                <div class="col-12 col-md-4 col-lg-4">
+                    <label for="inp-livrare" class="form-label">Livrare gratuită:</label>
+                    <select class="form-select" id="inp-livrare">
+                        <option value="oricare" selected>Oricare</option>
+                        <option value="true">Da</option>
+                        <option value="false">Nu</option>
+                    </select>
+                </div>
+
+                <!-- 8. Select multiplu (grupe musculare) -->
+                <div class="col-12 col-md-8 col-lg-8">
+                    <label for="inp-grupe" class="form-label">Grupe musculare (Ctrl + click pentru selecție multiplă):</label>
+                    <select class="form-select" id="inp-grupe" multiple size="3">
+                        <% for (let gr of grupeMusculare) { %>
+                            <option value="<%= gr %>"><%= gr %></option>
+                        <% } %>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Butoane operatii (text ascuns pe ecran mic cu d-none d-md-inline) -->
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button id="btn-filtrare" class="btn btn-primary">
+                    <i class="bi bi-funnel"></i> <span class="d-none d-md-inline">Filtrează</span>
+                </button>
+                <button id="btn-sort-cresc" class="btn btn-secondary">
+                    <i class="bi bi-sort-alpha-down"></i> <span class="d-none d-md-inline">Sortează crescător</span>
+                </button>
+                <button id="btn-sort-desc" class="btn btn-secondary">
+                    <i class="bi bi-sort-alpha-up"></i> <span class="d-none d-md-inline">Sortează descrescător</span>
+                </button>
+                <button id="btn-calcul" class="btn btn-primary">
+                    <i class="bi bi-calculator"></i> <span class="d-none d-md-inline">Calculează</span>
+                </button>
+                <button id="btn-resetare" class="btn btn-outline-primary">
+                    <i class="bi bi-arrow-counterclockwise"></i> <span class="d-none d-md-inline">Resetează</span>
+                </button>
+            </div>
+
+            <p class="mt-3 mb-0 fw-bold">Număr produse afișate: <span id="nr-produse"><%= produse.length %></span></p>
+        </section>
+
+        <p id="mesaj-fara-produse" class="alert alert-warning d-none">Nu există produse conform filtrării curente.</p>
+
+        <!-- Lista produse -->
+        <section id="grid-produse">
+            <%
+                const zileSaptamana = ["Duminică", "Luni", "Marți", "Miercuri", "Joi", "Vineri", "Sâmbătă"];
+                const luniAn = ["Ianuarie", "Februarie", "Martie", "Aprilie", "Mai", "Iunie", "Iulie", "August", "Septembrie", "Octombrie", "Noiembrie", "Decembrie"];
+            %>
+            <% for (let prod of produse) {
+                const d = new Date(prod.data_adaugare);
+                const dataFormatata = `${zileSaptamana[d.getDay()]} ${d.getDate()} ${luniAn[d.getMonth()]} ${d.getFullYear()}`;
+                const isoDate = d.toISOString().split("T")[0];
+            %>
+                <article id="artc-<%= prod.id %>"
+                         class="produs <%= prod.categorie %>"
+                         data-nume="<%= prod.nume.toLowerCase() %>"
+                         data-descriere="<%= prod.descriere.toLowerCase() %>"
+                         data-pret="<%= prod.pret %>"
+                         data-greutate="<%= prod.greutate_kg %>"
+                         data-subcategorie="<%= prod.subcategorie.toLowerCase() %>"
+                         data-material="<%= prod.material.toLowerCase() %>"
+                         data-data="<%= isoDate %>"
+                         data-livrare="<%= prod.livrare_gratuita %>"
+                         data-grupe="<%= prod.grupe_musculare.toLowerCase() %>">
+
+                    <h3 class="nume-produs">
+                        <a href="/produs/<%= prod.id %>"><%= prod.nume %></a>
+                    </h3>
+
+                    <div class="continut-produs">
+                        <!-- Coloana 1: imagine + lista celor 5 caracteristici -->
+                        <div class="col-stanga">
+                            <a href="/produs/<%= prod.id %>">
+                                <img src="/resurse/imagini/galerie/<%= prod.imagine %>" alt="<%= prod.nume %>">
+                            </a>
+                            <ul class="lista-caracteristici">
+                                <li><span class="nume-caract">Preț:</span> <span class="val-caract"><%= prod.pret %> lei</span></li>
+                                <li><span class="nume-caract">Greutate:</span> <span class="val-caract"><%= prod.greutate_kg %> kg</span></li>
+                                <li><span class="nume-caract">Material:</span> <span class="val-caract"><%= prod.material %></span></li>
+                                <li><span class="nume-caract">Grupe musculare:</span> <span class="val-caract"><%= prod.grupe_musculare %></span></li>
+                                <li><span class="nume-caract">Adăugat la:</span> <time datetime="<%= isoDate %>"><%= dataFormatata %></time></li>
+                                <li><span class="nume-caract">Livrare gratuită:</span> <span class="val-caract"><%= prod.livrare_gratuita ? "Da" : "Nu" %></span></li>
+                            </ul>
+                        </div>
+
+                        <!-- Coloana 2: categorie si descriere -->
+                        <div class="col-dreapta">
+                            <p class="categorie-produs"><span class="nume-caract">Categorie:</span> <%= prod.categorie %> (<%= prod.subcategorie %>)</p>
+                            <p class="descriere-produs"><%= prod.descriere %></p>
+                        </div>
+                    </div>
+                </article>
+            <% } %>
+        </section>
+    </main>
+
+    <%- include("../fragmente/footer.ejs") %>
+    <script src="/resurse/js/produse.js"></script>
+</body>
+</html>

@@ -2,6 +2,7 @@ const express = require("express");
 const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
+const { Pool } = require("pg");
 
 let sharp = null;
 try {
@@ -23,13 +24,40 @@ app.set("views", path.join(__dirname, "views"));
 
 app.use("/resurse", express.static(path.join(__dirname, "resurse")));
 
+const pool = new Pool({
+    user: "fitcore_user",
+    host: "localhost",
+    database: "fitcore",
+    password: "fitcore_pass",
+    port: 5432
+});
+
+// Middleware care preia automat valorile enumeratiei categorie_produs din BD pentru meniu
+app.use(async (req, res, next) => {
+    try {
+        const rezEnum = await pool.query(
+            "SELECT unnest(enum_range(NULL::categorie_produs)) AS categorie"
+        );
+        res.locals.categoriiProduse = rezEnum.rows.map(r => r.categorie);
+    } catch (err) {
+        console.log("Eroare preluare categorii din BD:", err.message);
+        res.locals.categoriiProduse = [];
+    }
+    next();
+});
+
 let dateErori = {
     eroare_default: { titlu: "Eroare", text: "A aparut o eroare.", imagine: "" },
     info_erori: []
 };
 const caleErori = path.join(__dirname, "erori.json");
 if (fs.existsSync(caleErori)) {
-    dateErori = JSON.parse(fs.readFileSync(caleErori, "utf8"));
+    try {
+        const continutErori = fs.readFileSync(caleErori, "utf8").replace(/^\uFEFF/, "");
+        dateErori = JSON.parse(continutErori);
+    } catch (err) {
+        console.log("Eroare sintaxa in erori.json:", err.message);
+    }
 }
 
 let dateGalerie = {
@@ -38,7 +66,12 @@ let dateGalerie = {
 };
 const caleGalerieJson = path.join(__dirname, "galerie.json");
 if (fs.existsSync(caleGalerieJson)) {
-    dateGalerie = JSON.parse(fs.readFileSync(caleGalerieJson, "utf8"));
+    try {
+        const continutGalerie = fs.readFileSync(caleGalerieJson, "utf8").replace(/^\uFEFF/, "");
+        dateGalerie = JSON.parse(continutGalerie);
+    } catch (err) {
+        console.log("Eroare sintaxa in galerie.json:", err.message);
+    }
 } else {
     console.log("Atentie: fisierul galerie.json nu a fost gasit!");
 }
@@ -84,7 +117,7 @@ function compileazaScss(caleScss, caleCss) {
             : path.join(obGlobal.folderCss, caleCss);
     }
 
-    // salvare versiune veche in backup
+    // Salvare versiune veche in backup cu timestamp
     if (fs.existsSync(caleAbsCss)) {
         const folderBackupCss = path.join(__dirname, "backup", "resurse", "css");
         if (!fs.existsSync(folderBackupCss)) {
@@ -102,14 +135,18 @@ function compileazaScss(caleScss, caleCss) {
     }
 
     try {
-        const rezultat = sass.compile(caleAbsScss, { sourceMap: true });
+        const rezultat = sass.compile(caleAbsScss, {
+            sourceMap: true,
+            quietDeps: true,
+            silenceDeprecations: ["import", "global-builtin", "color-functions", "mixed-decls"]
+        });
         fs.writeFileSync(caleAbsCss, rezultat.css);
     } catch (err) {
         console.log("Eroare compilare scss:", err.message);
     }
 }
 
-// compilare initiala scss
+// Compilare initiala scss
 const fisiereScss = fs.readdirSync(obGlobal.folderScss);
 for (const fisier of fisiereScss) {
     if (path.extname(fisier) === ".scss") {
@@ -117,7 +154,7 @@ for (const fisier of fisiereScss) {
     }
 }
 
-// urmarire modificari scss
+// Urmarire modificari scss
 fs.watch(obGlobal.folderScss, (eveniment, numeFisier) => {
     if (numeFisier && path.extname(numeFisier) === ".scss" && numeFisier !== "galerie-animata.scss") {
         const caleCompleta = path.join(obGlobal.folderScss, numeFisier);
@@ -129,7 +166,7 @@ fs.watch(obGlobal.folderScss, (eveniment, numeFisier) => {
     }
 });
 
-// verificare date galerie la pornirea serverului
+// Verificare date galerie la pornirea serverului
 function verificaGalerie() {
     const caleFolder = path.join(__dirname, dateGalerie.cale_galerie);
     if (!fs.existsSync(caleFolder)) {
@@ -299,6 +336,70 @@ app.get("/galerie", async (req, res) => {
         imaginiAnimate,
         caleGalerie: dateGalerie.cale_galerie
     });
+});
+
+app.get("/produse", async (req, res) => {
+    try {
+        const categorieSelectata = req.query.categorie;
+        let rezultat;
+
+        if (categorieSelectata) {
+            rezultat = await pool.query(
+                "SELECT * FROM produse WHERE categorie = $1 ORDER BY id ASC",
+                [categorieSelectata]
+            );
+        } else {
+            rezultat = await pool.query("SELECT * FROM produse ORDER BY id ASC");
+        }
+
+        const toateProdusele = await pool.query("SELECT pret, subcategorie, material, grupe_musculare FROM produse");
+        const preturi = toateProdusele.rows.map(p => Number(p.pret));
+        const pretMin = preturi.length ? Math.floor(Math.min(...preturi)) : 0;
+        const pretMax = preturi.length ? Math.ceil(Math.max(...preturi)) : 5000;
+
+        const subcategorii = [...new Set(toateProdusele.rows.map(p => p.subcategorie))];
+        const materiale = [...new Set(toateProdusele.rows.map(p => p.material))];
+        const grupeSet = new Set();
+        toateProdusele.rows.forEach(p => {
+            p.grupe_musculare.split(",").forEach(g => grupeSet.add(g.trim()));
+        });
+
+        res.render("pagini/produse", {
+            titlu: categorieSelectata ? `Produse - ${categorieSelectata}` : "Produse FitCore",
+            produse: rezultat.rows,
+            categorieSelectata: categorieSelectata || "toate",
+            pretMin,
+            pretMax,
+            subcategorii,
+            materiale,
+            grupeMusculare: [...grupeSet]
+        });
+    } catch (err) {
+        console.error("Eroare la ruta /produse:", err);
+        afisareEroare(res, 500);
+    }
+});
+
+app.get("/produs/:id", async (req, res) => {
+    try {
+        const idProdus = parseInt(req.params.id, 10);
+        if (isNaN(idProdus)) {
+            return afisareEroare(res, 404);
+        }
+
+        const rezultat = await pool.query("SELECT * FROM produse WHERE id = $1", [idProdus]);
+        if (rezultat.rows.length === 0) {
+            return afisareEroare(res, 404);
+        }
+
+        res.render("pagini/produs", {
+            titlu: `${rezultat.rows[0].nume} - FitCore`,
+            produs: rezultat.rows[0]
+        });
+    } catch (err) {
+        console.error("Eroare la ruta /produs/:id:", err);
+        afisareEroare(res, 500);
+    }
 });
 
 app.use((req, res) => {

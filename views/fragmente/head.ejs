@@ -1,28 +1,28 @@
-<head> 
-    <meta charset="UTF-8">
-    <meta name="author" content="Mistrianu Ștefan">
-    <meta name="description" content="FitCore este un magazin online cu produse pentru fitness, sală și un stil de viață activ.">
-    <meta name="keywords" content="FitCore, magazin fitness, produse pentru sală, echipamente fitness, suplimente sportive, sănătate, nutriție sportivă">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="msapplication-TileColor" content="#111827">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="FitCore">
+<title><%= locals.titlu || "FitCore - Magazin online pentru fitness" %></title>
 
-    <link rel="icon" type="image/png" href="/resurse/ico/favicon-96x96.png" sizes="96x96">
-    <link rel="icon" type="image/svg+xml" href="/resurse/ico/favicon.svg">
-    <link rel="shortcut icon" href="/resurse/ico/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="/resurse/ico/apple-touch-icon.png">
-    <link rel="manifest" href="/resurse/ico/site.webmanifest">
+<link rel="icon" type="image/x-icon" href="/resurse/ico/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="stylesheet" type="text/css" href="/resurse/css/custom.css">
-    <link rel="stylesheet" type="text/css" href="/resurse/css/general.css">
-    <link rel="stylesheet" type="text/css" href="/resurse/css/meniu.css">
-    <link rel="stylesheet" type="text/css" href="/resurse/css/efecte.css">
-    <link rel="stylesheet" type="text/css" href="/resurse/css/galerie-statica.css">
-    <link rel="stylesheet" type="text/css" href="/resurse/css/galerie-animata.css">
+<!-- Bootstrap customizat PRIMUL -->
+<link rel="stylesheet" type="text/css" href="/resurse/css/custom.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
-
-    <title><%= locals.titlu || "FitCore - Magazin online" %></title>
-</head>
+<!-- Stilurile tale existente -->
+<link rel="stylesheet" type="text/css" href="/resurse/css/general.css">
+<link rel="stylesheet" type="text/css" href="/resurse/css/meniu.css">
+<link rel="stylesheet" type="text/css" href="/resurse/css/galerie.css">
+<link rel="stylesheet" type="text/css" href="/resurse/css/galerie-animata.css">
+<link rel="stylesheet" type="text/css" href="/resurse/css/produse.css">
+<script>
+    const temaSalvata = localStorage.getItem("tema-fitcore");
+    if (temaSalvata === "light") {
+        document.documentElement.classList.add("tema-light");
+    }
+</script>
